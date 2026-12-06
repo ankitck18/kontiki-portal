@@ -1,0 +1,7 @@
+.sf/
+.sfdx/
+.vscode/
+.DS_Store
+node_modules/
+force-app/
+sfdx-project.json
