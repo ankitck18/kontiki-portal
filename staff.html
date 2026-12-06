@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Portal | Kontiki Finance</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/apply.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/staff.css">
+</head>
+<body>
+
+<!-- Shared icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-ai" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4AB0E5"/><stop offset=".55" stop-color="#7a5cff"/><stop offset="1" stop-color="#d24fd8"/>
+    </linearGradient>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="url(#g-ai)" d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9L12 2.5zM18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6zM6 15.5l.7 1.8 1.8.7-1.8.7L6 20.5l-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></symbol>
+    <symbol id="i-spark-w" viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9L12 2.5zM18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6zM6 15.5l.7 1.8 1.8.7-1.8.7L6 20.5l-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 11V8a5 5 0 0110 0v3M5.5 11h13v10h-13z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 005.5 20h13a1.5 1.5 0 001.5-1.5V15"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 014.5 5h15A1.5 1.5 0 0121 6.5v11a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 17.5v-11zM8.5 12.5a2 2 0 100-4 2 2 0 000 4zM5.5 16c.6-1.5 1.7-2.2 3-2.2s2.4.7 3 2.2M14 9.5h4M14 13h4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 11L12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 3.5H7A1.5 1.5 0 005.5 5v14A1.5 1.5 0 007 20.5h10a1.5 1.5 0 001.5-1.5V8L14 3.5zM14 3.5V8h4.5M9 12.5h6M9 16h6"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 9.5L12 4.5l8.5 5M5 10v7.5M9.5 10v7.5M14.5 10v7.5M19 10v7.5M3.5 20h17"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-5.5-5.5M19 12l-5.5 5.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6.5l9 6 9-6V18a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18V6.5zm.6-1.7c.3-.2.6-.3.9-.3h15c.3 0 .6.1.9.3L12 10.5 3.6 4.8z"/></symbol>
+    <symbol id="i-sms" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5h16v10H9l-5 4v-14zM8 10.5h.01M12 10.5h.01M16 10.5h.01"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 6.5A1.5 1.5 0 015 5h4.2l2 2.2H19a1.5 1.5 0 011.5 1.5v9.3A1.5 1.5 0 0119 19.5H5A1.5 1.5 0 013.5 18V6.5z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4.5-4.5M12 16l4.5-4.5M4 17v1.5A1.5 1.5 0 005.5 20h13a1.5 1.5 0 001.5-1.5V17"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path fill="currentColor" d="M3.4 20.4l17.5-7.5c.8-.4.8-1.5 0-1.8L3.4 3.6c-.7-.3-1.4.2-1.4.9L2 9.1c0 .5.4.9.9 1l12.1 1.9-12.1 1.9c-.5.1-.9.5-.9 1v4.6c0 .7.7 1.2 1.4.9z"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" id="brand" href="#" onclick="App.openDash();return false;">
+      <img src="https://www.kontikifinance.com/wp-content/uploads/2023/08/Color-1.jpg" alt="Kontiki Finance" onerror="this.parentElement.classList.add('noimg')">
+      <span class="wordmark"><b>KONTIKI</b><small>FINANCE</small></span>
+    </a>
+    <span class="portal-badge"><svg><use href="#i-lock"/></svg>Staff portal</span>
+    <nav class="nav">
+      <a href="#" onclick="App.newApplication();return false;">New application</a>
+      <a href="#" id="navDash" onclick="App.openDash();return false;">Dashboard</a>
+      <a href="#" onclick="toast('Customer search opens the Person Account list in Salesforce.');return false;">Customers</a>
+    </nav>
+    <div class="head-right">
+      <div class="usermenu hide" id="userChip">
+        <button class="avatar-btn" onclick="this.parentElement.classList.toggle('open')"><i id="userInit">SN</i><span id="userName">Sera</span><svg style="width:14px;height:14px;color:var(--muted)" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 9l6 6 6-6"/></svg></button>
+        <div class="um-drop"><button onclick="App.openDash()">Dashboard</button><button onclick="App.logout()">Log out</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page-head hide" id="pageHead">
+    <div>
+      <div class="crumbs" id="crumbs">Dashboard / New application</div>
+      <h1 id="pageTitle">New application</h1>
+      <p class="lead" id="pageLead">Most people finish in about 5 minutes.</p>
+    </div>
+  </div>
+  <div class="stepper hide" id="stepper"></div>
+
+  <!-- ===================== HOME / CALCULATOR ===================== -->
+  <section id="s-home" class="scr">
+    <div class="hero">
+      <div class="why-kfl staff-cust" id="custCard"></div>
+
+      <div class="card calc">
+        <p class="card-title">Loan details</p>
+        <p class="card-sub" style="margin-bottom:18px">What does the customer need? This can change after review.</p>
+
+        <div class="calc-row field">
+          <label for="purpose">What's the loan for? <span class="req">*</span></label>
+          <select class="select" id="purpose">
+            <option value="">Select loan purpose</option>
+            <option>Refinance</option><option>Wedding</option><option>Funeral</option><option>Purchase</option>
+            <option>Medical Assistance</option><option>Education</option><option>Travelling Exp Assistance</option>
+            <option>Home Extension / Renovation</option><option>Homeware Expenses</option>
+          </select>
+          <div class="err hide" id="purposeErr">Please select a loan purpose.</div>
+        </div>
+
+        <div class="calc-row">
+          <div class="calc-label"><span>How much would you like to borrow? <span style="color:var(--red)">*</span></span></div>
+          <div class="control">
+            <span class="prefix">$</span>
+            <input class="input money" id="amount" inputmode="decimal" value="10,000.00" aria-label="Loan amount">
+          </div>
+          <input type="range" id="amountRange" min="500" max="50000" step="500" value="10000" aria-label="Loan amount slider">
+          <div class="range-ends"><span>$500</span><span>$50,000+</span></div>
+          <div class="err hide" id="amountErr">Enter an amount greater than zero (up to $500,000.00).</div>
+        </div>
+
+        <div class="calc-row">
+          <div class="calc-label"><span>Loan term</span><output id="termOut">36 months</output></div>
+          <input type="range" id="term" min="6" max="84" step="6" value="36" aria-label="Loan term">
+          <div class="range-ends"><span>6 months</span><span>84 months</span></div>
+        </div>
+
+        <div class="calc-row" style="margin-bottom:0">
+          <div class="calc-label"><span>Repayment frequency</span></div>
+          <div class="seg five" id="freq">
+            <button data-f="Weekly">Weekly</button>
+            <button data-f="Fortnightly" class="on">Fortnightly</button>
+            <button data-f="Semi-Monthly">Semi-monthly</button>
+            <button data-f="Monthly">Monthly</button>
+            <button data-f="Quarterly">Quarterly</button>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="lbl" id="repLbl">Estimated fortnightly repayment</div>
+          <div class="val" id="repVal">$0.00</div>
+          <div class="split">
+            <div><span>Loan amount</span><b id="rAmt">$0</b></div>
+            <div><span>Total interest</span><b id="rInt">$0</b></div>
+            <div><span>Total repayable</span><b id="rTot">$0</b></div>
+          </div>
+          <div class="mix"><div class="p" id="mixP"></div><div class="i" id="mixI"></div></div>
+          <div class="rate-chip">Indicative interest rate <b id="rateTxt">29.00%</b> p.a.</div>
+        </div>
+
+        <button class="btn primary block" onclick="App.startApply()">Continue <svg><use href="#i-arrow"/></svg></button>
+        <p class="fine"><b>This is an estimate only.</b> It's based on an indicative interest rate of 29.00% p.a. on a reducing balance, with interest worked out on the actual number of days in each period (Actual/Actual), starting today with your first repayment one period later. It doesn't include fees or insurance. Your final interest rate, repayment amount and loan term may change after we review your application, and will be confirmed in your loan offer. Approval is subject to Kontiki's lending criteria.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CUSTOMER DETAILS + CONSENT CODE ===================== -->
+  <section id="s-contact" class="scr hide">
+    <div class="card narrow">
+      <p class="card-title">Customer details</p>
+      <p class="card-sub">We'll send the customer a 6-digit code. It verifies their mobile number and records their consent.</p>
+      <div class="grid" style="margin-bottom:18px">
+        <div class="field"><label>First name <span class="req">*</span></label><input class="input" id="cuFirst" placeholder="e.g. Rachel"><div class="err hide" id="cuFirstErr">Enter the customer's first name.</div></div>
+        <div class="field"><label>Last name <span class="req">*</span></label><input class="input" id="cuLast" placeholder="e.g. Davis"><div class="err hide" id="cuLastErr">Enter the customer's last name.</div></div>
+      </div>
+      <div class="field"><label>Email address <span class="req">*</span></label><input class="input" id="cuEmail" type="email" placeholder="customer@example.com"><div class="err hide" id="cuEmailErr">Enter a valid email address.</div></div>
+      <div class="field">
+        <label>Mobile number <span class="req">*</span></label>
+        <div class="phone">
+          <select class="select" id="cc"><option value="679">🇫🇯 +679</option><option value="685">🇼🇸 +685</option></select>
+          <input class="input" id="mobile" inputmode="numeric" placeholder="000 0000" autocomplete="off">
+        </div>
+        <div class="err hide" id="mobileErr">Enter a valid mobile number (7 digits).</div>
+      </div>
+      <div class="banner info" style="align-items:flex-start;margin-top:20px">
+        <div class="ic" style="color:var(--navy)"><svg><use href="#i-doc"/></svg></div>
+        <div class="tx">
+          <b>Read this to the customer before sending the code</b>
+          <ul style="margin:8px 0 0;padding-left:18px;color:#36415e;line-height:1.7">
+            <li>Kontiki will collect, use and store the information you provide to assess your application.</li>
+            <li>Kontiki may carry out credit reporting and background checks.</li>
+            <li>Kontiki may use automated tools to read your documents and fill in the application.</li>
+            <li>Information may be shared with regulatory bodies where required by law.</li>
+          </ul>
+          <span style="display:block;margin-top:8px">Giving us the code confirms the customer agrees to the <a href="#">Privacy Policy</a> and <a href="#">Terms &amp; Conditions</a>.</span>
+        </div>
+      </div>
+      <p style="font-weight:600;font-size:14px;margin:22px 0 10px">Send the code by</p>
+      <div class="channels">
+        <button class="channel viber on" data-ch="Viber" onclick="App.pickChannel(this)">
+          <img src="assets/img/viber.png" alt="Viber">
+          <div><b>Send by Viber</b></div>
+        </button>
+        <button class="channel" data-ch="SMS" onclick="App.pickChannel(this)">
+          <div class="smsic"><svg><use href="#i-sms"/></svg></div>
+          <div><b>Send by SMS</b></div>
+        </button>
+      </div>
+      <div class="hide" id="dupWarn"></div>
+      <div class="nav-row">
+        <button class="btn" onclick="App.openDash()">Cancel</button>
+        <button class="btn primary" id="sendBtn" onclick="App.sendCode()">Send code to customer <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OTP ===================== -->
+  <section id="s-otp" class="scr hide">
+    <div class="card narrow otp-wrap">
+      <div class="otp-head" id="otpHead"></div>
+      <p class="card-title" style="margin-top:14px">Enter the customer's code</p>
+      <p class="card-sub" style="margin-bottom:0" id="otpSub"></p>
+      <div class="otp" id="otp">
+        <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+        <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+      </div>
+      <div class="err hide" id="otpErr" style="margin-bottom:8px">That code didn't work. Please check and try again.</div>
+      <p style="font-size:14px;color:var(--muted)">Customer didn't get it? <button class="linkbtn" id="resend" onclick="App.resend()">Resend code</button> <span id="resendT"></span> · <button class="linkbtn" onclick="App.go('contact')">Use the other option</button></p>
+      <div class="nav-row">
+        <button class="btn" onclick="App.go('contact')">Back</button>
+        <button class="btn primary" id="otpBtn" onclick="App.verifyOtp()">Verify and continue <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CHOICE ===================== -->
+  <section id="s-choice" class="scr hide">
+    <div class="card">
+      <p class="card-title">How would you like to fill in the application?</p>
+      <p class="card-sub">Upload the customer's documents and we'll fill in most of the form, or type everything in.</p>
+      <div class="choices">
+        <div class="choice aiopt on" id="optUpload" onclick="App.pickPath('upload')">
+          <div class="ico aiico"><svg><use href="#i-spark-w"/></svg></div>
+          <h3>Upload documents and auto-fill</h3>
+          <p>Upload the customer's photo ID and proof of address. We'll read them and fill in the details.</p>
+          <ul><li>Takes about 2 minutes</li><li>Check and change anything before you submit</li><li>Works with any government-issued photo ID</li></ul>
+        </div>
+        <div class="choice" id="optManual" onclick="App.pickPath('manual')">
+          <div class="ico"><svg style="color:var(--primary-600)"><use href="#i-pen"/></svg></div>
+          <h3>Fill in manually</h3>
+          <p>Enter the details step by step. You'll still need to upload the customer's photo ID.</p>
+          <ul><li>Takes about 8 to 10 minutes</li><li>You can switch to upload on any step</li></ul>
+        </div>
+      </div>
+      <div class="nav-row">
+        <span></span>
+        <button class="btn primary" onclick="App.choiceNext()">Continue <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ID + ADDRESS UPLOAD ===================== -->
+  <section id="s-idup" class="scr hide">
+    <div class="card">
+      <div id="idupForm">
+        <p class="card-title">Upload the customer's ID and proof of address</p>
+        <p class="card-sub">Take a clear photo or upload a scan. Make sure all four corners are visible and there's no glare.</p>
+        <div class="drops">
+          <div class="drop" data-slot="id">
+            <input type="file" accept=".jpg,.jpeg,.png,.pdf">
+            <div class="empty">
+              <div class="big"><svg><use href="#i-id"/></svg></div>
+              <h4>Photo ID <span class="pill red">Required</span></h4>
+              <p>Any government-issued photo ID</p>
+              <p style="margin-top:10px"><span class="browse">Choose file</span> or drag it here</p>
+              <div class="types"><span>TIN card</span><span>Driver's licence</span><span>Passport</span><span>Voter ID</span></div>
+            </div>
+          </div>
+          <div class="drop" data-slot="addr">
+            <input type="file" accept=".jpg,.jpeg,.png,.pdf">
+            <div class="empty">
+              <div class="big"><svg><use href="#i-home"/></svg></div>
+              <h4>Proof of address <span class="pill red">Required</span></h4>
+              <p>Shows your name and current home address</p>
+              <p style="margin-top:10px"><span class="browse">Choose file</span> or drag it here</p>
+              <div class="types"><span>Driver's licence</span><span>Utility bill</span><span>Bank statement</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="rules"><span>✓ JPG, PNG or PDF</span><span>✓ Up to <b class="maxmb">2</b> MB per file</span><span>✓ Use a different document for each</span></div>
+        <div class="nav-row">
+          <button class="btn" onclick="App.go('choice')">Back</button>
+          <button class="btn ai" id="idExtract" disabled onclick="App.extract('idaddr')"><svg><use href="#i-spark-w"/></svg>Read my documents</button>
+        </div>
+      </div>
+      <div class="scan hide" id="idupScan"></div>
+    </div>
+  </section>
+
+  <!-- ===================== PERSONAL ===================== -->
+  <section id="s-personal" class="scr hide">
+    <div class="card">
+      <div class="banner ai" data-when="ai-id"><div class="ic"><svg><use href="#i-spark"/></svg></div><div class="tx"><b>Filled in from your <span class="docPair">documents</span></b><span>Check the details below and fill in anything that's missing.</span></div><button class="linkbtn" onclick="App.replace('idaddr')">Replace documents</button></div>
+      <div class="banner up" data-when="manual-id"><div class="ic" style="color:var(--primary-600)"><svg><use href="#i-spark"/></svg></div><div class="tx"><b>Have your photo ID handy?</b><span>Upload it and we'll fill this in for you.</span></div><button class="btn sm primary" onclick="App.switchToUpload('idaddr')">Upload ID</button></div>
+      <p class="card-title">About the customer</p>
+      <p class="card-sub">The customer's personal and contact details.</p>
+      <div class="section-title"><span class="num">1</span>Personal details</div>
+      <div class="grid">
+        <div class="field"><label>First name <span class="req">*</span></label><div class="control"><input class="input" data-f="firstName" placeholder="Enter first name"></div></div>
+        <div class="field"><label>Middle name</label><div class="control"><input class="input" data-f="middleName" placeholder="If applicable"></div></div>
+        <div class="field full"><label>Last name <span class="req">*</span></label><div class="control"><input class="input" data-f="lastName" placeholder="Enter last name"></div></div>
+        <div class="field"><label>Date of birth <span class="req">*</span></label><div class="control"><input class="input" type="date" data-f="dob"></div><div class="hint">You must be at least 18 years old.</div></div>
+        <div class="field"><label>Gender <span class="req">*</span></label><div class="control"><select class="select" data-f="gender"><option value="">Select gender</option><option>Male</option><option>Female</option></select></div></div>
+        <div class="field"><label>Marital status</label><div class="control"><select class="select" data-f="marital"><option value="">Select marital status</option><option>Single</option><option>Married</option><option>Separated</option><option>Divorced</option><option>Widowed</option><option>Other</option></select></div></div>
+        <div class="field"><label>Father's name</label><div class="control"><input class="input" data-f="father" placeholder="Father's full name"></div></div>
+        <div class="field full"><label>Citizenship status</label><div class="control"><select class="select" data-f="citizenship"><option value="">Select citizenship status</option><option>Fiji Citizen</option><option>Samoa Citizen</option><option>Permit Holder</option><option>Other</option></select></div></div>
+      </div>
+      <div class="section-title"><span class="num">2</span>Contact details</div>
+      <div class="grid">
+        <div class="field"><label>Mobile number</label><div class="control"><div class="locked-val"><span id="lkMobile">—</span><span class="pill green" id="lkVia"><svg style="width:12px;height:12px"><use href="#i-check"/></svg>Verified</span></div></div></div>
+        <div class="field"><label>Email address <span class="req">*</span></label><div class="control"><input class="input" type="email" data-f="email" placeholder="you@example.com"></div></div>
+        <div class="field"><label>Home phone</label><div class="phone"><select class="select" disabled><option class="ccTxt">+679</option></select><input class="input" placeholder="000 0000"></div></div>
+        <div class="field"><label>Preferred contact method</label><div class="control"><select class="select" data-f="prefContact"><option value="">Select</option><option>Mail</option><option>Email</option></select></div></div>
+      </div>
+      <div class="nav-row">
+        <button class="btn" onclick="App.back('personal')">Back</button>
+        <button class="btn primary" onclick="App.go('address')">Next: Address <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ADDRESS ===================== -->
+  <section id="s-address" class="scr hide">
+    <div class="card">
+      <div class="banner ai" data-when="ai-addr"><div class="ic"><svg><use href="#i-spark"/></svg></div><div class="tx"><b>Filled in from your <span class="addrName">proof of address</span></b><span>Update your address if you've moved since this document was issued.</span></div><button class="linkbtn" onclick="App.replace('idaddr')">Replace documents</button></div>
+      <div class="banner up" data-when="manual-addr"><div class="ic" style="color:var(--primary-600)"><svg><use href="#i-spark"/></svg></div><div class="tx"><b>Have a proof of address?</b><span>Upload a driver's licence, utility bill or bank statement and we'll fill in your address.</span></div><button class="btn sm primary" onclick="App.switchToUpload('idaddr')">Upload document</button></div>
+      <p class="card-title">Customer's address</p>
+      <p class="card-sub">The customer's current residential and postal address.</p>
+      <div class="section-title"><span class="num">1</span>Residential address</div>
+      <div class="grid">
+        <div class="field full"><label>Residential status <span class="req">*</span></label><div class="control"><select class="select" data-f="resStatus"><option value="">Select residential status</option><option>Owner</option><option>Buyer</option><option>Family</option><option>Boarding</option><option>Renting</option><option>Employer</option><option>Other</option></select></div></div>
+        <div class="field full"><label>Street <span class="req">*</span></label><div class="control"><input class="input" data-f="street" placeholder="Street number and name"></div></div>
+        <div class="field"><label>City / town <span class="req">*</span></label><div class="control"><input class="input" data-f="city" placeholder="e.g. Suva"></div></div>
+        <div class="field"><label>Province</label><div class="control"><select class="select" data-f="province"><option value="">Select province</option><option>BA</option><option>BUA</option><option>CAKAUDROVE</option><option>KADAVU</option><option>LAU</option><option>LOMAIVITI</option><option>MACUATA</option><option>NADROGA</option><option>NAITASIRI</option><option>NAMOSI</option><option>RA</option><option>REWA</option><option>ROTUMA</option><option>SERUA</option><option>TAILEVU</option></select></div></div>
+        <div class="field"><label>District / tikina</label><div class="control"><select class="select" data-f="district"><option value="">Select district / tikina</option><option>Suva</option><option>Nausori</option><option>Nasinu</option><option>Lami</option><option>Nadi</option><option>Lautoka</option><option>Ba</option><option>Labasa</option></select></div></div>
+        <div class="field"><label>Postal code</label><div class="control"><input class="input" placeholder="Optional"></div></div>
+        <div class="field full"><label>Country</label><div class="control"><select class="select" data-f="country" id="countrySel"><option>Fiji</option><option>Samoa</option></select></div></div>
+      </div>
+      <div class="section-title"><span class="num">2</span>Postal address</div>
+      <label class="check"><input type="checkbox" id="sameAddr" checked onchange="document.getElementById('postal').classList.toggle('hide',this.checked)"><span>Same as my residential address</span></label>
+      <div class="grid hide" id="postal" style="margin-top:16px">
+        <div class="field full"><label>Street / PO Box <span class="req">*</span></label><div class="control"><input class="input" data-f="pStreet" placeholder="Street number and name, or PO Box"></div></div>
+        <div class="field"><label>City / town <span class="req">*</span></label><div class="control"><input class="input" data-f="pCity" placeholder="e.g. Suva"></div></div>
+        <div class="field"><label>Province</label><div class="control"><select class="select" data-f="pProvince"><option value="">Select province</option><option>BA</option><option>BUA</option><option>CAKAUDROVE</option><option>KADAVU</option><option>LAU</option><option>LOMAIVITI</option><option>MACUATA</option><option>NADROGA</option><option>NAITASIRI</option><option>NAMOSI</option><option>RA</option><option>REWA</option><option>ROTUMA</option><option>SERUA</option><option>TAILEVU</option></select></div></div>
+        <div class="field"><label>District / tikina</label><div class="control"><select class="select" data-f="pDistrict"><option value="">Select district / tikina</option><option>Suva</option><option>Nausori</option><option>Nasinu</option><option>Lami</option><option>Nadi</option><option>Lautoka</option><option>Ba</option><option>Labasa</option></select></div></div>
+        <div class="field"><label>Postal code</label><div class="control"><input class="input" data-f="pPostcode" placeholder="Optional"></div></div>
+        <div class="field full"><label>Country</label><div class="control"><select class="select" data-f="pCountry"><option>Fiji</option><option>Samoa</option></select></div></div>
+      </div>
+      <div class="nav-row">
+        <button class="btn" onclick="App.go('personal')">Back</button>
+        <button class="btn primary" onclick="App.go('identity')">Next: Identity <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== IDENTITY ===================== -->
+  <section id="s-identity" class="scr hide">
+    <div class="card">
+      <div class="banner ai" data-when="ai-id"><div class="ic"><svg><use href="#i-spark"/></svg></div><div class="tx"><b>Filled in from your <span class="idName">ID</span></b><span>Your ID is attached to this application for verification.</span></div><button class="linkbtn" onclick="App.replace('idaddr')">Replace documents</button></div>
+      <div class="banner up" data-when="manual-id"><div class="ic" style="color:var(--primary-600)"><svg><use href="#i-id"/></svg></div><div class="tx"><b>Upload your photo ID <span style="color:var(--red)">*</span></b><span>We need a copy to verify you. We'll also fill in the details below.</span></div><button class="btn sm primary" onclick="App.switchToUpload('idaddr')">Upload ID</button></div>
+      <p class="card-title">Identity details</p>
+      <p class="card-sub">Details from the customer's government-issued photo ID.</p>
+      <div class="grid">
+        <div class="field"><label>ID type <span class="req">*</span></label><div class="control"><select class="select" data-f="idType"><option value="">Select ID type</option><option>TIN Card</option><option>Driver's Licence</option><option>Passport</option><option>Voter ID</option><option>Birth Certificate</option><option>Other</option></select></div></div>
+        <div class="field"><label>ID / document number <span class="req">*</span></label><div class="control"><input class="input" data-f="idNumber" placeholder="Enter document number"></div></div>
+        <div class="field"><label>Issue date</label><div class="control"><input class="input" type="date" data-f="idIssue"></div></div>
+        <div class="field"><label>Expiry date</label><div class="control"><input class="input" type="date" data-f="idExpiry"></div><div class="hint hide" id="expStatus"></div></div>
+        <div class="field full"><label>Issuing authority / country</label><div class="control"><input class="input" data-f="idAuthority" placeholder="e.g. Fiji Revenue &amp; Customs Service"></div></div>
+      </div>
+      <div class="nav-row">
+        <button class="btn" onclick="App.go('address')">Back</button>
+        <button class="btn primary" onclick="App.identityNext()">Next: Employment <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PAYSLIP UPLOAD ===================== -->
+  <section id="s-payup" class="scr hide">
+    <div class="card">
+      <div id="payupForm">
+        <p class="card-title">Upload the customer's latest payslip</p>
+        <p class="card-sub">We'll use it to fill in employment, income and salary deductions.</p>
+        <div class="drops one">
+          <div class="drop" data-slot="pay">
+            <input type="file" accept=".jpg,.jpeg,.png,.pdf">
+            <div class="empty">
+              <div class="big"><svg><use href="#i-doc"/></svg></div>
+              <h4>Latest payslip <span class="pill red">Required</span></h4>
+              <p>Should show your name, your employer and your pay</p>
+              <p style="margin-top:10px"><span class="browse">Choose file</span> or drag it here</p>
+            </div>
+          </div>
+        </div>
+        <div class="rules"><span>✓ JPG, PNG or PDF</span><span>✓ Up to <b class="maxmb">2</b> MB</span><span>✓ Your most recent payslip</span></div>
+        <div class="nav-row">
+          <button class="linkbtn" style="font-size:15px" onclick="App.skipWork()">Skip, I'll fill this in manually</button>
+          <button class="btn ai" id="payExtract" disabled onclick="App.extract('pay')"><svg><use href="#i-spark-w"/></svg>Read my payslip</button>
+        </div>
+      </div>
+      <div class="scan hide" id="payupScan"></div>
+    </div>
+  </section>
+
+  <!-- ===================== EMPLOYMENT ===================== -->
+  <section id="s-employment" class="scr hide">
+    <div class="card">
+      <div class="banner ai" data-when="ai-pay"><div class="ic"><svg><use href="#i-spark"/></svg></div><div class="tx"><b>Filled in from your payslip</b><span>Check the details below and fill in anything that's missing.</span></div><button class="linkbtn" onclick="App.replace('pay')">Replace payslip</button></div>
+      <div class="banner up" data-when="manual-pay"><div class="ic" style="color:var(--primary-600)"><svg><use href="#i-spark"/></svg></div><div class="tx"><b>Have your latest payslip?</b><span>Upload it and we'll fill in your employment, income and deductions.</span></div><button class="btn sm primary" onclick="App.switchToUpload('pay')">Upload payslip</button></div>
+      <p class="card-title">Employment</p>
+      <p class="card-sub">The customer's current job.</p>
+      <div class="grid">
+        <div class="field"><label>Occupation type <span class="req">*</span></label><div class="control"><select class="select" data-f="occupation"><option value="">Select occupation type</option><option>Employee</option><option>Civil Servant</option><option>Self Employed</option><option>Retired</option><option>Other</option></select></div></div>
+        <div class="field"><label>Employer <span class="req">*</span></label><div class="control"><select class="select" data-f="employer"><option value="">Select employer</option><option>Government of Fiji</option><option>Fiji Bureau of Statistics</option><option>Asco Motors Fiji</option><option>Poly Products (Fiji) Limited</option><option>Water Authority of Fiji</option><option>FIJI MAHOGANY TRUST</option><option>Other</option></select></div></div>
+        <div class="field"><label>Job title</label><div class="control"><input class="input" data-f="jobTitle" placeholder="e.g. Accounts Officer"></div></div>
+        <div class="field"><label>Department</label><div class="control"><input class="input" data-f="department" placeholder="Optional"></div></div>
+        <div class="field"><label>Employee ID</label><div class="control"><input class="input" data-f="employeeId" placeholder="Your employee number"></div></div>
+        <div class="field"><label>Start date <span class="req">*</span></label><div class="control"><input class="input" type="date" data-f="startDate"></div></div>
+        <div class="field"><label>Employer phone</label><div class="phone"><select class="select" disabled><option class="ccTxt">+679</option></select><input class="input" placeholder="000 0000"></div></div>
+        <div class="field"><label>Work email</label><div class="control"><input class="input" placeholder="you@company.com"></div></div>
+        <div class="field full"><label>Skill level</label><div class="control"><select class="select" data-f="skill"><option value="">Select skill level</option><option>Clerical</option><option>Management</option><option>Professional</option><option>Trade</option><option>Unskilled</option></select></div></div>
+      </div>
+      <div class="nav-row">
+        <button class="btn" onclick="App.back('employment')">Back</button>
+        <button class="btn primary" onclick="App.go('income')">Next: Income &amp; deductions <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INCOME & DEDUCTIONS ===================== -->
+  <section id="s-income" class="scr hide">
+    <div class="card">
+      <div class="banner ai" data-when="ai-pay"><div class="ic"><svg><use href="#i-spark"/></svg></div><div class="tx"><b>Income and deductions filled in from your payslip</b><span>Add any other income you have. Expenses aren't on your payslip, so please add those yourself.</span></div></div>
+      <p class="card-title">Income and deductions</p>
+      <p class="card-sub">What the customer earns, what comes out of their pay, and their regular living costs.</p>
+      <div class="block" id="b-inc">
+        <div class="block-head"><h3><span class="bnum">1</span>Income</h3><button class="btn sm" onclick="Rows.add('inc')">+ Add income</button></div>
+        <div id="rows-inc"></div>
+      </div>
+      <div class="block" id="b-ded">
+        <div class="block-head"><h3><span class="bnum">2</span>Salary deductions</h3><button class="btn sm" onclick="Rows.add('ded')">+ Add deduction</button></div>
+        <div id="rows-ded"></div>
+      </div>
+      <div class="block" id="b-exp" style="margin-bottom:0">
+        <div class="block-head"><h3><span class="bnum">3</span>Living expenses</h3><button class="btn sm" onclick="Rows.add('exp')">+ Add expense</button></div>
+        <div class="grid" style="margin-bottom:16px">
+          <div class="field"><label>Dependent adults</label><input class="input" type="number" min="0" placeholder="0"><div class="hint">Adults (18+) who rely on you financially</div></div>
+          <div class="field"><label>Dependent children</label><input class="input" type="number" min="0" placeholder="0"><div class="hint">Children under 18 who rely on you financially</div></div>
+        </div>
+        <div id="rows-exp"></div>
+      </div>
+      <div class="nav-row">
+        <button class="btn" onclick="App.go('employment')">Back</button>
+        <button class="btn primary" onclick="App.go('debt')">Next: Existing loans <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DEBT CONSOLIDATION (optional) ===================== -->
+  <section id="s-debt" class="scr hide">
+    <div class="card">
+      <p class="card-title">Existing loans <span class="pill grey" style="vertical-align:3px;margin-left:6px">Optional</span></p>
+      <p class="card-sub">Any loans the customer already has. Some can be paid off with the Kontiki loan.</p>
+      <div class="yn">
+        <span>Does the customer have any other loans or hire purchase?</span>
+        <label class="switch"><span class="sw-txt" id="hasDebtTxt">No</span><input type="checkbox" id="hasDebt"><span class="sw"></span></label>
+      </div>
+      <div id="debtArea" class="hide">
+        <div id="rows-debt"></div>
+        <button class="btn sm" onclick="Debt.add()">+ Add another loan</button>
+        <div class="summary-strip" id="debtSum" style="margin-top:18px"></div>
+      </div>
+      <div class="nav-row">
+        <button class="btn" onclick="App.go('income')">Back</button>
+        <div style="display:flex;gap:10px"><button class="btn" onclick="App.go('docs')">Skip</button><button class="btn primary" onclick="App.go('docs')">Next: Documents <svg><use href="#i-arrow"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DOCUMENTS ===================== -->
+  <section id="s-docs" class="scr hide">
+    <div class="card">
+      <p class="card-title">Documents</p>
+      <p class="card-sub">JPG, PNG or PDF · up to <b class="maxmb">2</b> MB per file.</p>
+      <div class="banner info" id="docsNote"></div>
+      <div class="docs" id="docGrid"></div>
+      <div class="nav-row">
+        <button class="btn" onclick="App.go('debt')">Back</button>
+        <button class="btn primary" onclick="App.go('review')">Next: Review <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REVIEW ===================== -->
+  <section id="s-review" class="scr hide">
+    <div class="card">
+      <p class="card-title">Review the application</p>
+      <p class="card-sub">Check everything is correct. Details marked <svg class="sparkle"><use href="#i-spark"/></svg> were read from the customer's documents.</p>
+      <div id="reviewBody"></div>
+      <div class="banner warn" style="margin-top:18px;align-items:flex-start"><div class="ic">i</div><div class="tx"><b>Your rate and repayments aren't final yet</b><span>The repayment shown is an estimate based on an indicative rate of 29.00% p.a. After we review your application, your interest rate, repayment amount and loan term may change. We'll confirm everything in your loan offer before you sign.</span></div></div>
+      <label class="check" style="margin-top:6px"><input type="checkbox" id="declare" onchange="document.getElementById('submitBtn').disabled=!this.checked"><span>I confirm I have reviewed this application with the customer, sighted the original ID, and the customer declares the information is true and complete.</span></label>
+      <div class="nav-row">
+        <button class="btn" onclick="App.go('docs')">Back</button>
+        <button class="btn primary" id="submitBtn" disabled onclick="App.submit()">Submit application <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SUBMITTED + PORTAL INVITE ===================== -->
+  <section id="s-done" class="scr hide">
+    <div class="card narrow success">
+      <div class="tick"><svg><use href="#i-check"/></svg></div>
+      <p class="card-title" style="font-size:26px">Application submitted</p>
+      <p class="card-sub" style="margin-bottom:6px" id="doneSub"></p>
+      <div class="refno" id="refNo"></div>
+      <p style="color:var(--muted);margin:0 0 6px">What happens next for the customer:</p>
+      <div class="timeline" id="doneTimeline"></div>
+      <div class="invite-box" id="inviteBox"></div>
+    </div>
+  </section>
+
+  <!-- ===================== STAFF DASHBOARD ===================== -->
+  <section id="s-dash" class="scr hide">
+    <div id="staffDash"></div>
+  </section>
+
+  <!-- ===================== STAFF LOG IN ===================== -->
+  <section id="s-login" class="scr hide">
+    <div class="auth">
+      <div class="auth-brand">
+        <div class="auth-logo"><img src="https://www.kontikifinance.com/wp-content/uploads/2023/08/Color-1.jpg" alt="Kontiki Finance" onerror="this.parentElement.classList.add('noimg')"><span class="wordmark"><b>KONTIKI</b><small>FINANCE</small></span></div>
+        <div class="auth-copy">
+          <span class="auth-pill"><svg><use href="#i-lock"/></svg>Staff portal</span>
+          <h1>Apply on behalf of your customers, in minutes.</h1>
+          <ul>
+            <li><i><svg class="sparkle"><use href="#i-spark"/></svg></i><div><b>AI reads the documents</b><span>TIN card, licence and payslip fill in the form for you.</span></div></li>
+            <li><i><svg><use href="#i-check"/></svg></i><div><b>Consent and mobile in one step</b><span>The customer confirms with a code on Viber or SMS.</span></div></li>
+            <li><i><svg><use href="#i-send"/></svg></i><div><b>Portal access with one click</b><span>Invite the customer to track and sign online.</span></div></li>
+          </ul>
+        </div>
+        <div class="auth-foot">Kontiki Finance Limited · Fiji &amp; Samoa</div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-card">
+          <div class="login-steps"><i class="on" id="ls1"></i><i id="ls2"></i><i id="ls3"></i></div>
+
+          <div id="lgCreds">
+            <h2>Welcome back</h2>
+            <p class="sub">Sign in with your Kontiki staff account.</p>
+            <div class="field"><label>Staff email</label><div class="ic-input"><svg><use href="#i-mail"/></svg><input class="input" id="lgId" autocomplete="username" placeholder="name@kontikifinance.com"></div></div>
+            <div class="field" style="margin-top:16px"><label>Password</label><div class="ic-input"><svg><use href="#i-lock"/></svg><input class="input" id="lgPw" type="password" autocomplete="current-password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')Login.submit()"><button class="eye" type="button" onclick="App.togglePw('lgPw',this)">Show</button></div></div>
+            <div class="err hide" id="lgErr" style="margin-top:10px">Enter your staff email and password.</div>
+            <div class="login-row"><label class="check" style="font-size:14px"><input type="checkbox">Keep me signed in</label><button class="linkbtn" onclick="toast('Contact the IT service desk to reset your staff password.')">Forgot password?</button></div>
+            <button class="btn primary block" id="lgBtn" onclick="Login.submit()">Sign in</button>
+            <div class="auth-or"><span>or</span></div>
+            <button class="btn block" onclick="toast('Single sign-on with your Kontiki Microsoft account (configured in Salesforce).')"><svg viewBox="0 0 24 24"><path fill="#f25022" d="M3 3h8.5v8.5H3z"/><path fill="#7fba00" d="M12.5 3H21v8.5h-8.5z"/><path fill="#00a4ef" d="M3 12.5h8.5V21H3z"/><path fill="#ffb900" d="M12.5 12.5H21V21h-8.5z"/></svg>Sign in with Microsoft</button>
+          </div>
+
+          <div id="lgMethod" class="hide">
+            <h2>Verify it's you</h2>
+            <p class="sub">Staff accounts use multi-factor authentication. Choose how to verify.</p>
+            <div class="methods" id="lgMethods"></div>
+            <button class="btn primary block" onclick="Login.sendCode()">Continue</button>
+            <p class="login-foot"><button class="linkbtn" onclick="Login.reset()">Back</button></p>
+          </div>
+
+          <div id="lgCode" class="hide">
+            <h2>Enter your code</h2>
+            <p class="sub" id="lgCodeSub"></p>
+            <div class="otp" id="lgOtp" style="margin:6px 0 14px">
+              <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+              <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+            </div>
+            <div class="err hide" id="lgOtpErr" style="text-align:center;margin-bottom:10px">That code didn't work. Please try again.</div>
+            <input type="checkbox" id="lgTrust" hidden>
+            <button class="btn primary block" onclick="Login.verify()">Verify and sign in</button>
+            <p class="login-foot"><button class="linkbtn" onclick="Login.showMethods()">Try another way</button></p>
+          </div>
+        </div>
+        <div class="auth-links"><a href="index.html">Customer portal</a><span>·</span><a href="#" onclick="return false;">IT service desk</a><span>·</span><a href="#" onclick="return false;">Privacy</a></div>
+        <div class="secure-note"><svg><use href="#i-lock"/></svg>Protected with multi-factor authentication · Built on Salesforce</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- E-signature modal -->
+<div class="modal hide" id="signModal">
+  <div class="modal-box" style="width:min(640px,100%)">
+    <div class="modal-h"><b>Review and sign</b><span class="pill grey">Secure e-signature</span></div>
+    <div class="modal-b" id="signBody"></div>
+  </div>
+</div>
+
+<!-- Statement modal -->
+<div class="modal hide" id="stModal">
+  <div class="modal-box">
+    <div class="modal-h"><b>Loan statement</b><div style="display:flex;gap:8px"><button class="btn sm" onclick="Dash.print()">Download PDF</button><button class="btn sm" onclick="document.getElementById('stModal').classList.add('hide')">Close</button></div></div>
+    <div class="modal-b" id="stBody"></div>
+  </div>
+</div>
+
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="foot">
+    <div>
+      <h4>About</h4>
+      <a href="#">Contact</a><a href="#">Management Team</a><a href="#">Board of Directors</a><a href="#">Careers</a><a href="#">Blog</a>
+      <div class="social">
+        <span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v1.9H8v3.2h2.6V21H14v-9.3h2.6l.4-3.2h-3z"/></svg></span>
+        <span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 8.5h3V20H5V8.5zM6.5 3.5a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM10 8.5h2.9v1.6c.4-.8 1.4-1.8 3.1-1.8 3.3 0 3.9 2.1 3.9 4.9V20h-3v-6.1c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V20H10V8.5z"/></svg></span>
+        <span><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 3c4.5 0 8 2.7 8 7.5 0 4.6-3.2 7.5-8 7.5-.8 0-1.6-.1-2.3-.3L6.5 20v-3.3C4.9 15.4 4 13.3 4 10.5 4 5.7 7.5 3 12 3z"/><path fill="currentColor" d="M9.3 7.6c.3-.2.7-.2.9.1l.9 1.3c.2.3.1.7-.1.9l-.5.4c.5 1.1 1.4 2 2.5 2.5l.4-.5c.2-.3.6-.3.9-.1l1.3.9c.3.2.3.6.1.9l-.5.6c-.3.4-.9.5-1.4.3-2.3-.9-4-2.6-4.9-4.9-.2-.5-.1-1 .3-1.4l.1-.1z"/></svg></span>
+      </div>
+    </div>
+    <div>
+      <h4>Loan Solutions</h4>
+      <a href="#">Debt Consolidation</a><a href="#">Refinancing</a><a href="#">Motor Vehicle</a><a href="#" class="hl">FAQs</a>
+    </div>
+    <div>
+      <h4>Investment Solutions</h4>
+      <a href="#">Term Deposits</a><a href="#">Fiji rates</a><a href="#">Samoa rates</a><a href="#">Shareholders</a><a href="#">FAQs</a>
+    </div>
+    <div>
+      <h4>Fiji:</h4>
+      <div class="ct"><svg><use href="#i-phone"/></svg>+679 330 3400</div>
+      <div class="ct"><svg><use href="#i-phone"/></svg>+679 830 3400</div>
+      <div class="ct"><svg><use href="#i-mail"/></svg>enquiries@kontikifinance.com</div>
+      <h4 class="sub">Samoa:</h4>
+      <div class="ct"><svg><use href="#i-phone"/></svg>+685 23303</div>
+      <div class="ct"><svg><use href="#i-mail"/></svg>samoaenquiries@kontikifinance.com</div>
+    </div>
+    <div>
+      <h4>Latest Articles</h4>
+      <div class="art">PINKTOBER | A journey of courage | Smith shares her story of hope and survival</div>
+      <div class="date">October 25, 2026</div>
+      <div class="more">Read More »</div>
+      <div class="art">Pasefika Motors and Kontiki Finance making car ownership more accessible</div>
+      <div class="date">May 4, 2026</div>
+      <div class="more">Read More »</div>
+      <button class="btn orange sm" style="letter-spacing:1.5px;font-weight:800;height:44px;padding:0 22px">READ ALL</button>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 Kontiki Finance Ltd. All Rights Reserved | <b>Privacy Policy</b>
+    <span class="built">Built on Salesforce Experience Cloud · Staff access</span>
+  </div>
+</footer>
+
+
+<!-- Presenter controls (remove before the demo if not needed) -->
+<div class="demo-bar collapsed" id="demoBar">
+  <button class="tog" onclick="this.parentElement.classList.toggle('collapsed')">Demo ▸</button>
+  <button onclick="App.jump('dash')">Dashboard</button>
+  <button onclick="App.jump('contact')">Customer details</button>
+  <button onclick="App.jump('home')">Loan details</button>
+  <button onclick="App.jump('idup')">ID upload</button>
+  <button onclick="App.jump('personal')">About the customer</button>
+  <button onclick="App.jump('payup')">Payslip</button>
+  <button onclick="App.jump('employment')">Employment</button>
+  <button onclick="App.jump('income')">Income</button>
+  <button onclick="App.jump('debt')">Existing loans</button>
+  <button onclick="App.jump('docs')">Documents</button>
+  <button onclick="App.jump('review')">Review</button>
+  <button onclick="App.resetDemo()">Reset demo data</button>
+  <button class="x" onclick="this.parentElement.remove()">✕</button>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/form-fields.js"></script>
+<script src="js/income-rows.js"></script>
+<script src="js/existing-loans.js"></script>
+<script src="js/uploads.js"></script>
+<script src="js/document-ai.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/documents-step.js"></script>
+<script src="js/review.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/login.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/main.js"></script>
+<script src="js/staff.js"></script>
+</body>
+</html>

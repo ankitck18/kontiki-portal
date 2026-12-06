@@ -1,0 +1,27 @@
+/* Kontiki Borrower Portal · Site footer (matches kontikifinance.com) */
+/* ---------- Footer (matches kontikifinance.com) ---------- */
+.site-footer { background: var(--navy-700); color: #dfe4f3; position: relative; overflow: hidden; margin-top: 30px; }
+.site-footer:before, .site-footer:after { content: ""; position: absolute; width: 520px; height: 90px; background: rgba(255, 255, 255, .035); transform: rotate(45deg); }
+.site-footer:before { left: -160px; top: 120px; }
+.site-footer:after { left: -40px; top: 330px; }
+.foot { max-width: 1180px; margin: 0 auto; padding: 58px 24px 44px; display: grid; grid-template-columns: 1fr 1.1fr 1.1fr 1.5fr 1.6fr; gap: 28px; position: relative; z-index: 1; }
+.foot h4 { font-size: 21px; font-weight: 800; margin: 0 0 20px; color: #fff; letter-spacing: -.2px; }
+.foot a { display: block; color: #dfe4f3; text-decoration: none; font-size: 15.5px; margin-bottom: 14px; }
+.foot a:hover, .foot a.hl { color: var(--orange); }
+.foot .ct { display: flex; gap: 10px; align-items: center; font-size: 15px; margin-bottom: 14px; }
+.foot .ct svg { width: 16px; height: 16px; color: var(--primary); flex: none; }
+.foot .sub { margin-top: 26px; }
+.foot .art { font-size: 15.5px; line-height: 1.5; margin-bottom: 4px; }
+.foot .date { font-size: 13px; color: #a7b0cc; }
+.foot .more { color: var(--orange); font-weight: 600; font-size: 14.5px; margin: 6px 0 18px; }
+.social { display: flex; gap: 10px; margin-top: 6px; }
+.social span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #3b5998; }
+.social span:nth-child(2) { background: #2a7fba; }
+.social span:nth-child(3) { background: #7360f2; }
+.social svg { width: 18px; height: 18px; color: #fff; }
+.foot-bottom { background: #fff; color: #222; text-align: center; padding: 18px 24px; font-size: 15px; position: relative; z-index: 1; }
+.foot-bottom b { font-weight: 700; }
+.foot-bottom .built { display: block; font-size: 12px; color: var(--soft); margin-top: 4px; }
+
+
+@media (max-width: 900px) { .foot { grid-template-columns: 1fr; } }
