@@ -48,3 +48,22 @@ const Fields = {
 };
 document.addEventListener('input', Fields.onEdit);
 document.addEventListener('change', e => { if (e.target.tagName === 'SELECT') Fields.onEdit(e); });
+
+// Postal address: always shown. While "Same as my residential address" is ticked it copies the
+// residential fields and is locked; untick it to edit (the copied values stay as a starting point).
+const Postal = {
+  map: { pStreet: 'street', pCity: 'city', pProvince: 'province', pDistrict: 'district', pPostcode: 'postcode', pCountry: 'country' },
+  init() {
+    const res = $('#s-address .grid'); // residential block
+    ['input', 'change'].forEach(ev => res.addEventListener(ev, () => this.sync()));
+    this.sync();
+  },
+  sync() {
+    const same = $('#sameAddr').checked;
+    $('#postal').classList.toggle('same', same);
+    Object.entries(this.map).forEach(([p, r]) => {
+      const el = Fields.el(p); el.disabled = same;
+      if (same) el.value = Fields.el(r).value;
+    });
+  }
+};

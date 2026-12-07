@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('.maxmb').forEach(e => e.textContent = CONFIG.maxFileMB);
   if (!CONFIG.showDemoBar) $('#demoBar')?.remove();
   if (CONFIG.logoUrl) $('#brand img').src = CONFIG.logoUrl;
-  initCalc(); Debt.init();
+  initCalc(); Debt.init(); Postal.init();
   bindOtp('#otp', () => App.verifyOtp());
   bindOtp('#lgOtp', () => Login.verify());
   $('[data-f=idExpiry]').addEventListener('change', () => Fields.checkExpiry());

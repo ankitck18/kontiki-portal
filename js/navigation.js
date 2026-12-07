@@ -24,6 +24,7 @@ const App = {
     (s === 'dash' ? $('#navDash') : $('.nav a')).classList.add('on');
     $('#userChip').classList.remove('open');
     this.syncWhen();
+    if (s === 'address') Postal.sync();
     if (s === 'docs') Docs.render();
     if (s === 'review') Review.render();
     if (s === 'income') Rows.ensureOne();

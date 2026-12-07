@@ -335,12 +335,12 @@
         <div class="field"><label>City / town <span class="req">*</span></label><div class="control"><input class="input" data-f="city" placeholder="e.g. Suva"></div></div>
         <div class="field"><label>Province</label><div class="control"><select class="select" data-f="province"><option value="">Select province</option><option>BA</option><option>BUA</option><option>CAKAUDROVE</option><option>KADAVU</option><option>LAU</option><option>LOMAIVITI</option><option>MACUATA</option><option>NADROGA</option><option>NAITASIRI</option><option>NAMOSI</option><option>RA</option><option>REWA</option><option>ROTUMA</option><option>SERUA</option><option>TAILEVU</option></select></div></div>
         <div class="field"><label>District / tikina</label><div class="control"><select class="select" data-f="district"><option value="">Select district / tikina</option><option>Suva</option><option>Nausori</option><option>Nasinu</option><option>Lami</option><option>Nadi</option><option>Lautoka</option><option>Ba</option><option>Labasa</option></select></div></div>
-        <div class="field"><label>Postal code</label><div class="control"><input class="input" placeholder="Optional"></div></div>
+        <div class="field"><label>Postal code</label><div class="control"><input class="input" data-f="postcode" placeholder="Optional"></div></div>
         <div class="field full"><label>Country</label><div class="control"><select class="select" data-f="country" id="countrySel"><option>Fiji</option><option>Samoa</option></select></div></div>
       </div>
       <div class="section-title"><span class="num">2</span>Postal address</div>
-      <label class="check"><input type="checkbox" id="sameAddr" checked onchange="document.getElementById('postal').classList.toggle('hide',this.checked)"><span>Same as my residential address</span></label>
-      <div class="grid hide" id="postal" style="margin-top:16px">
+      <label class="check"><input type="checkbox" id="sameAddr" checked onchange="Postal.sync()"><span>Same as my residential address</span></label>
+      <div class="grid same" id="postal" style="margin-top:16px">
         <div class="field full"><label>Street / PO Box <span class="req">*</span></label><div class="control"><input class="input" data-f="pStreet" placeholder="Street number and name, or PO Box"></div></div>
         <div class="field"><label>City / town <span class="req">*</span></label><div class="control"><input class="input" data-f="pCity" placeholder="e.g. Suva"></div></div>
         <div class="field"><label>Province</label><div class="control"><select class="select" data-f="pProvince"><option value="">Select province</option><option>BA</option><option>BUA</option><option>CAKAUDROVE</option><option>KADAVU</option><option>LAU</option><option>LOMAIVITI</option><option>MACUATA</option><option>NADROGA</option><option>NAITASIRI</option><option>NAMOSI</option><option>RA</option><option>REWA</option><option>ROTUMA</option><option>SERUA</option><option>TAILEVU</option></select></div></div>
