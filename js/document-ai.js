@@ -81,7 +81,7 @@ const Extract = {
     T.idExpiry ? Fields.set('idExpiry', T.idExpiry) : Fields.missing('idExpiry', `Not shown on your ${T.label}.`);
     Fields.checkExpiry();
     Fields.set('idAuthority', T.idAuthority);
-    Object.entries(ADDRESS).forEach(([k, v]) => Fields.set(k, k === 'country' && T.country ? T.country : v));
+    Object.entries(ADDRESS).forEach(([k, v]) => k === 'province' ? (Fields.el(k).value = v) : Fields.set(k, k === 'country' && T.country ? T.country : v)); // province isn't on the documents, so no AI tag
     Fields.missing('resStatus', `Not on your ${A.label}. Please select.`);
     $$('.idName').forEach(e => e.textContent = T.label); $$('.addrName').forEach(e => e.textContent = A.label);
     $$('.docPair').forEach(e => e.textContent = `${T.label} and ${A.label}`);
