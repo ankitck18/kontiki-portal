@@ -43,6 +43,9 @@ const App = {
     $('#loginBtn').classList.toggle('hide', !!S.loggedIn);
     $('#userChip').classList.toggle('hide', !S.loggedIn);
     $('#navDash').classList.toggle('hide', !(S.loggedIn && S.pwdSet));
+    // Show whoever is actually signed in; a new applicant stays "My account" until their ID is read.
+    const nm = S.user?.name || S.name;
+    if (nm) this.setUser(nm); else { $('#userName').textContent = 'My account'; $('#userInit').textContent = 'ME'; }
   },
   setUser(name) {
     $('#userName').textContent = name.split(/\s+/)[0];
@@ -194,7 +197,7 @@ const App = {
     Dash.view = 'overview'; Dash.folder = null; this.go('dash');
   },
   logout() {
-    S.loggedIn = false; S.user = null; this.syncHeader();
+    S.loggedIn = false; S.user = null; S.name = ''; this.syncHeader();
     toast('You\'ve logged out.'); this.go('home');
   },
   newApplication() {

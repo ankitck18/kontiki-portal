@@ -2,7 +2,7 @@
 'use strict';
 
 const Debt = {
-  lenders: ['BSP', 'ANZ', 'Westpac', 'HFC Bank', 'BRED Bank', 'Fiji Development Bank', 'Credit Corporation', 'Merchant Finance', 'Other'],
+  lenders: ['Bred', 'Credit Corporation', 'BSP Finance Fiji', 'Fiscal Loan', 'Fiji Development Bank', 'Federal Pacific Finance', 'AMF Finance', 'BANK OF BARODA'],
   types: ['Personal loan', 'Car loan', 'Hire purchase', 'Store credit', 'Other'],
   init() {
     $('#hasDebt').addEventListener('change', e => {

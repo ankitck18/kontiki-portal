@@ -31,7 +31,6 @@ const kindFromName = (slot, n) => {
 
 function setupDrop(drop) {
   const slot = drop.dataset.slot, empty = drop.querySelector('.empty'), input = drop.querySelector('input[type=file]');
-  empty.insertAdjacentHTML('beforeend', `<p style="margin-top:12px"><button class="linkbtn sample" style="font-size:12.5px;font-weight:500">or try a sample document</button></p>`);
   const showErr = msg => {
     drop.querySelector('.state')?.remove(); drop.classList.remove('has'); drop.classList.add('bad'); empty.classList.remove('hide');
     S.docs[slot] = null;
@@ -58,7 +57,6 @@ function setupDrop(drop) {
     }, 650);
   };
   drop._reset = reset;
-  empty.querySelector('.sample').addEventListener('click', e => { e.stopPropagation(); accept(SAMPLES[slot]); });
   drop.addEventListener('click', e => { if (e.target.closest('.sample,.linkbtn')) return; if (!drop.classList.contains('has')) input.click(); });
   input.addEventListener('change', () => { if (input.files.length) accept([...input.files]); input.value = ''; });
   drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag'); });

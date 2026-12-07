@@ -1,11 +1,11 @@
 /* Kontiki Borrower Portal · Mock Document AI results (Rachel Davis demo documents) */
 'use strict';
 
-const ADDRESS = { street: '23 Rakua Street, Nailuva', city: 'Suva', province: 'REWA', district: 'Suva', country: 'Fiji' };
+const ADDRESS = { street: '23 Rakua Street, Nailuva', city: 'Suva', district: 'Suva', country: 'Fiji' };
 const DOCS = {
   id: {
-    tin:      { label: 'TIN card', idType: 'TIN Card', name: 'RACHEL DAVIS', idNumber: '04-09666-0-5', idIssue: '', idExpiry: '2030-09-28', idAuthority: 'Fiji Revenue & Customs Service (FRCS)' },
-    dl:       { label: "driver's licence", idType: "Driver's Licence", name: 'RACHEL DAVIS', idNumber: '923679', idIssue: '', idExpiry: '2030-09-28', idAuthority: 'Land Transport Authority (LTA), Fiji', dob: '1992-05-07', address: true },
+    tin:      { label: 'TIN card', idType: 'TIN Card', name: 'RACHEL DAVIS', idNumber: '04-09666-0-5', idIssue: '', idExpiry: '2030-09-28', idAuthority: 'Fiji Revenue and Customs Service' },
+    dl:       { label: "driver's licence", idType: "Driver's Licence", name: 'RACHEL DAVIS', idNumber: '923679', idIssue: '', idExpiry: '2030-09-28', idAuthority: 'Land Transport Authority', dob: '1992-05-07', address: true },
     passport: { label: 'passport', idType: 'Passport', name: 'RACHEL DAVIS', idNumber: 'FJ0927714', idIssue: '2021-05-10', idExpiry: '2031-05-09', idAuthority: 'Fiji Immigration Department', dob: '1992-05-07', gender: 'Female' },
     voter:    { label: 'voter ID', idType: 'Voter ID', name: 'RACHEL DAVIS', idNumber: 'VR-0458812', idIssue: '2022-02-14', idExpiry: '', idAuthority: 'Fijian Elections Office', dob: '1992-05-07', country: 'Fiji' }
   },

@@ -160,13 +160,13 @@
           <ul style="margin:10px 0 0;padding-left:18px;color:#36415e;line-height:1.7">
             <li>You voluntarily provide the information and consent to its collection, use, and storage by Kontiki Finance Limited.</li>
             <li>You confirm that the information is accurate and that you have the right to share it.</li>
-            <li>Kontiki may carry out credit reporting and background checks as part of assessing your application.</li>
+            <li>Kontiki Finance Limited may carry out credit reporting and background checks as part of assessing your application.</li>
             <li>Information may be shared with regulatory bodies where required by law.</li>
           </ul>
         </div>
       </div>
-      <label class="check" style="margin-bottom:12px"><input type="checkbox" id="c1" onchange="App.syncConsent()"><span>I have read and agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms &amp; Conditions</a>, and I consent to Kontiki collecting and processing my personal information. <span style="color:var(--red)">*</span></span></label>
-      <label class="check"><input type="checkbox" id="c2" checked><span>I agree that Kontiki may use automated tools to read the documents I upload and fill in my application. I'll be able to review and change everything. <svg class="sparkle"><use href="#i-spark"/></svg></span></label>
+      <label class="check" style="margin-bottom:12px"><input type="checkbox" id="c1" onchange="App.syncConsent()"><span>I have read and agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms &amp; Conditions</a>, and I consent to Kontiki Finance Limited collecting and processing my personal information. <span style="color:var(--red)">*</span></span></label>
+      <label class="check"><input type="checkbox" id="c2" checked><span>I agree that Kontiki Finance Limited may use automated tools to read the documents I upload and fill in my application. I'll be able to review and change everything. <svg class="sparkle"><use href="#i-spark"/></svg></span></label>
       <div class="nav-row">
         <button class="btn" onclick="App.go('home')">Back</button>
         <button class="btn primary" id="consentBtn" disabled onclick="App.go('contact')">Agree and continue <svg><use href="#i-arrow"/></svg></button>
@@ -303,7 +303,7 @@
         <div class="field full"><label>Last name <span class="req">*</span></label><div class="control"><input class="input" data-f="lastName" placeholder="Enter last name"></div></div>
         <div class="field"><label>Date of birth <span class="req">*</span></label><div class="control"><input class="input" type="date" data-f="dob"></div><div class="hint">You must be at least 18 years old.</div></div>
         <div class="field"><label>Gender <span class="req">*</span></label><div class="control"><select class="select" data-f="gender"><option value="">Select gender</option><option>Male</option><option>Female</option></select></div></div>
-        <div class="field"><label>Marital status</label><div class="control"><select class="select" data-f="marital"><option value="">Select marital status</option><option>Single</option><option>Married</option><option>Separated</option><option>Divorced</option><option>Widowed</option><option>Other</option></select></div></div>
+        <div class="field"><label>Marital status</label><div class="control"><select class="select" data-f="marital"><option value="">Select marital status</option><option>Single</option><option>Married</option><option>De Facto</option><option>Separated</option><option>Divorced</option><option>Widowed</option><option>Other</option></select></div></div>
         <div class="field"><label>Father's name</label><div class="control"><input class="input" data-f="father" placeholder="Father's full name"></div></div>
         <div class="field full"><label>Citizenship status</label><div class="control"><select class="select" data-f="citizenship"><option value="">Select citizenship status</option><option>Fiji Citizen</option><option>Samoa Citizen</option><option>Permit Holder</option><option>Other</option></select></div></div>
       </div>
@@ -330,7 +330,7 @@
       <p class="card-sub">Your current residential and postal address.</p>
       <div class="section-title"><span class="num">1</span>Residential address</div>
       <div class="grid">
-        <div class="field full"><label>Residential status <span class="req">*</span></label><div class="control"><select class="select" data-f="resStatus"><option value="">Select residential status</option><option>Owner</option><option>Buyer</option><option>Family</option><option>Boarding</option><option>Renting</option><option>Employer</option><option>Other</option></select></div></div>
+        <div class="field full"><label>Residential status <span class="req">*</span></label><div class="control"><select class="select" data-f="resStatus"><option value="">Select residential status</option><option>Owner</option><option>Buyer</option><option>Family</option><option>Boarding</option><option>Renting</option><option>Employer</option><option>Unknown</option><option>Other</option></select></div></div>
         <div class="field full"><label>Street <span class="req">*</span></label><div class="control"><input class="input" data-f="street" placeholder="Street number and name"></div></div>
         <div class="field"><label>City / town <span class="req">*</span></label><div class="control"><input class="input" data-f="city" placeholder="e.g. Suva"></div></div>
         <div class="field"><label>Province</label><div class="control"><select class="select" data-f="province"><option value="">Select province</option><option>BA</option><option>BUA</option><option>CAKAUDROVE</option><option>KADAVU</option><option>LAU</option><option>LOMAIVITI</option><option>MACUATA</option><option>NADROGA</option><option>NAITASIRI</option><option>NAMOSI</option><option>RA</option><option>REWA</option><option>ROTUMA</option><option>SERUA</option><option>TAILEVU</option></select></div></div>
@@ -367,7 +367,7 @@
         <div class="field"><label>ID / document number <span class="req">*</span></label><div class="control"><input class="input" data-f="idNumber" placeholder="Enter document number"></div></div>
         <div class="field"><label>Issue date</label><div class="control"><input class="input" type="date" data-f="idIssue"></div></div>
         <div class="field"><label>Expiry date</label><div class="control"><input class="input" type="date" data-f="idExpiry"></div><div class="hint hide" id="expStatus"></div></div>
-        <div class="field full"><label>Issuing authority / country</label><div class="control"><input class="input" data-f="idAuthority" placeholder="e.g. Fiji Revenue &amp; Customs Service"></div></div>
+        <div class="field full"><label>Issuing authority / country</label><div class="control"><input class="input" data-f="idAuthority" placeholder="e.g. Fiji Revenue and Customs Service"></div></div>
       </div>
       <div class="nav-row">
         <button class="btn" onclick="App.go('address')">Back</button>
@@ -411,7 +411,7 @@
       <p class="card-title">Employment</p>
       <p class="card-sub">Tell us about your current job.</p>
       <div class="grid">
-        <div class="field"><label>Occupation type <span class="req">*</span></label><div class="control"><select class="select" data-f="occupation"><option value="">Select occupation type</option><option>Employee</option><option>Civil Servant</option><option>Self Employed</option><option>Retired</option><option>Other</option></select></div></div>
+        <div class="field"><label>Occupation type <span class="req">*</span></label><div class="control"><select class="select" data-f="occupation"><option value="">Select occupation type</option><option>Employee</option><option>Employer</option><option>Civil Servant</option><option>Self Employed</option><option>Student</option><option>Unemployed</option><option>Retired</option><option>Other</option></select></div></div>
         <div class="field"><label>Employer <span class="req">*</span></label><div class="control"><select class="select" data-f="employer"><option value="">Select employer</option><option>Government of Fiji</option><option>Fiji Bureau of Statistics</option><option>Asco Motors Fiji</option><option>Poly Products (Fiji) Limited</option><option>Water Authority of Fiji</option><option>FIJI MAHOGANY TRUST</option><option>Other</option></select></div></div>
         <div class="field"><label>Job title</label><div class="control"><input class="input" data-f="jobTitle" placeholder="e.g. Accounts Officer"></div></div>
         <div class="field"><label>Department</label><div class="control"><input class="input" data-f="department" placeholder="Optional"></div></div>
@@ -419,7 +419,7 @@
         <div class="field"><label>Start date <span class="req">*</span></label><div class="control"><input class="input" type="date" data-f="startDate"></div></div>
         <div class="field"><label>Employer phone</label><div class="phone"><select class="select" disabled><option class="ccTxt">+679</option></select><input class="input" placeholder="000 0000"></div></div>
         <div class="field"><label>Work email</label><div class="control"><input class="input" placeholder="you@company.com"></div></div>
-        <div class="field full"><label>Skill level</label><div class="control"><select class="select" data-f="skill"><option value="">Select skill level</option><option>Clerical</option><option>Management</option><option>Professional</option><option>Trade</option><option>Unskilled</option></select></div></div>
+        <div class="field full"><label>Skill level</label><div class="control"><select class="select" data-f="skill"><option value="">Select skill level</option><option>Clerical</option><option>Management</option><option>Professional</option><option>Trade</option><option>Unskilled</option><option>Retired</option></select></div></div>
       </div>
       <div class="nav-row">
         <button class="btn" onclick="App.back('employment')">Back</button>
@@ -597,6 +597,12 @@
 </div>
 
 <!-- Statement modal -->
+<div class="modal hide" id="pvModal" onclick="if(event.target===this)Docs.closePreview()">
+  <div class="modal-box" style="width:min(920px,100%);height:calc(100vh - 48px)">
+    <div class="modal-h"><b id="pvTitle">Document</b><div style="display:flex;gap:8px"><a class="btn sm" id="pvOpen" target="_blank" rel="noopener">Open in new tab</a><button class="btn sm" onclick="Docs.closePreview()">Close</button></div></div>
+    <div class="pv-body" id="pvBody"></div>
+  </div>
+</div>
 <div class="modal hide" id="stModal">
   <div class="modal-box">
     <div class="modal-h"><b>Loan statement</b><div style="display:flex;gap:8px"><button class="btn sm" onclick="Dash.print()">Download PDF</button><button class="btn sm" onclick="document.getElementById('stModal').classList.add('hide')">Close</button></div></div>

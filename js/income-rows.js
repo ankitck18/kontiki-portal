@@ -5,8 +5,8 @@ const FREQS = ['Weekly', 'Fortnightly', 'Semi-Monthly', 'Monthly', 'Quarterly'];
 const Rows = {
   opts: {
     inc: ['Gross Salary and Wages', 'Regular Overtime', 'Commission', 'Business Income', 'Boarding', 'Other'],
-    ded: ['PAYE', 'FNPF', 'Loan Repayment', 'Other'],
-    exp: ['Rent', 'Real Estate / Mortgage', 'Electric Bills', 'Water Bills', 'Gas Bills', 'Loan Repayment', 'Overdraft Payment', 'Other']
+    ded: ['PAYE', 'FNPF'],
+    exp: ['Rent', 'Boarding', 'Real Estate / Mortgage', 'Electric Bills', 'Water Bills', 'Gas Bills', 'Loan Repayment', 'Overdraft Payment', 'Other']
   },
   label: { inc: 'Income', ded: 'Deduction', exp: 'Expense' },
   add(kind, d = null, delay = 0) {
