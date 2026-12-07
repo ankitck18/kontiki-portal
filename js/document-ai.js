@@ -1,6 +1,13 @@
 /* Kontiki Borrower Portal · Document reading (mocked) and auto-fill */
 'use strict';
 
+// Picture to show while scanning: the uploaded image itself, or a preview of the Rachel Davis demo PDF.
+const scanImg = f => {
+  if (/\.(jpe?g|png)$/i.test(f.name) && f.url) return f.url;
+  const m = f.name.match(/^(Rachel_Davis_(?:TIN_Card|Driving_License|Payslip|Utility_Bill|Bank_Statements))\.pdf$/i);
+  return m ? `${CONFIG.sampleDocsFolder}previews/${m[1]}.jpg` : null;
+};
+
 const Extract = {
   run(group) {
     const box = group === 'idaddr' ? 'idup' : 'payup';
@@ -9,7 +16,12 @@ const Extract = {
       : ['Checking image quality', 'Finding your employer and pay period', 'Reading earnings and deductions', 'Filling in your application'];
     $(`#${box}Form`).classList.add('hide');
     const sc = $(`#${box}Scan`); sc.classList.remove('hide');
-    sc.innerHTML = `<div class="scan-doc${group === 'pay' ? ' tall' : ''}"><div class="beam"></div></div>
+    // Show the uploaded documents with the scanner moving over them.
+    const files = group === 'idaddr' ? [S.docs.id?.[0], S.docs.addr?.[0]] : [S.docs.pay?.[0]];
+    const docs = files.filter(Boolean).map(f => { const src = scanImg(f); return src
+      ? `<div class="scan-doc img${group === 'pay' ? ' tall' : ''}"><img src="${src}" alt="${f.name}"><div class="beam"></div></div>`
+      : `<div class="scan-doc${group === 'pay' ? ' tall' : ''}"><div class="beam"></div></div>`; }).join('');
+    sc.innerHTML = `<div class="scan-docs">${docs || `<div class="scan-doc"><div class="beam"></div></div>`}</div>
       <h3>Reading your documents…</h3><div class="by">${SPARK}Agentforce Document AI</div>
       <div class="steps-list">${steps.map(s => `<div><i></i>${s}</div>`).join('')}</div>`;
     const rows = [...sc.querySelectorAll('.steps-list div')]; let i = 0;

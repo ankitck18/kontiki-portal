@@ -95,9 +95,16 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
 .scan-doc.tall:before { width: auto; right: 16px; height: 10px; }
 .scan-doc:after { content: ""; position: absolute; left: 76px; right: 18px; top: 26px; height: 7px; border-radius: 4px; background: #d6e2f1; box-shadow: 0 16px 0 #d6e2f1, 0 32px 0 #d6e2f1, 0 48px 0 #e1e8f3, 0 64px 0 #e6ecf5, 0 80px 0 #e6ecf5; }
 .scan-doc.tall:after { left: 16px; top: 46px; box-shadow: 0 16px 0 #d6e2f1, 0 32px 0 #d6e2f1, 0 48px 0 #e1e8f3, 0 64px 0 #e6ecf5, 0 80px 0 #e6ecf5, 0 96px 0 #e6ecf5, 0 112px 0 #e6ecf5; }
-.scan-doc .beam { position: absolute; left: -10%; right: -10%; height: 46px; background: linear-gradient(180deg, transparent, rgba(122, 92, 255, .22), transparent); animation: beam 1.6s ease-in-out infinite; z-index: 2; }
+.scan-doc .beam { position: absolute; left: -10%; right: -10%; height: 46px; background: linear-gradient(180deg, transparent, rgba(122, 92, 255, .22), transparent); animation: beam 2.8s ease-in-out infinite alternate; z-index: 2; }
 .scan-doc .beam:after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--ai-grad); box-shadow: 0 0 14px rgba(122, 92, 255, .8); }
-@keyframes beam { 0% { top: -46px; } 100% { top: 100%; } }
+@keyframes beam { 0% { top: -23px; } 100% { top: calc(100% - 23px); } }
+.scan-docs { display: flex; justify-content: center; align-items: flex-end; gap: 22px; flex-wrap: wrap; margin-bottom: 26px; }
+.scan-docs .scan-doc { margin: 0; }
+.scan-doc.img { width: auto; height: auto; background: #fff; border-color: #dfe3f3; box-shadow: 0 10px 28px rgba(30, 39, 97, .12); }
+.scan-doc.img:before, .scan-doc.img:after { display: none; }
+.scan-doc.img img { display: block; height: 170px; width: auto; max-width: 100%; }
+.scan-doc.img.tall img { height: 250px; }
+@media (max-width: 640px) { .scan-doc.img img { height: 120px; } .scan-doc.img.tall img { height: 200px; } }
 .scan h3 { margin: 0 0 4px; font-size: 18px; }
 .scan .by { font-size: 13px; color: var(--muted); margin-bottom: 20px; display: inline-flex; gap: 6px; align-items: center; }
 .steps-list { max-width: 380px; margin: 0 auto; text-align: left; display: grid; gap: 4px; }

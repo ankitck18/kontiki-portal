@@ -18,7 +18,7 @@ const CONFIG = {
   repaymentRounding: 'NEAREST', // 'NEAREST' matches the CL Loan screen ($1,005.66); 'UP' rounds the repayment up to the next cent.
   maxFileMB: 2,                // FLMS-105 / FLMS-106
   allowedExt: ['jpg', 'jpeg', 'png', 'pdf'],
-  scanStepMs: 750,
+  scanStepMs: 1500,
   appNoStart: 1,               // first application number → APP-00000001
   appNoDigits: 8,
   // Files downloaded from the dashboard. Replace the PDFs in assets/documents/ with your own (keep the same names).

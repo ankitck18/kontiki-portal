@@ -695,5 +695,22 @@
 <script src="js/login.js"></script>
 <script src="js/navigation.js"></script>
 <script src="js/main.js"></script>
+<!-- Salesforce Embedded Messaging (Agentforce chat) -->
+<script type='text/javascript'>
+  function initEmbeddedMessaging() {
+    try {
+      embeddedservice_bootstrap.settings.language = 'en_US';
+      embeddedservice_bootstrap.init(
+        '00DO1000001sEi9',
+        'Borrower_Portal',
+        'https://khalidcloudkaptan--tanima2.sandbox.my.site.com/ESWBorrowerPortal1786099274970',
+        { scrt2URL: 'https://khalidcloudkaptan--tanima2.sandbox.my.salesforce-scrt.com' }
+      );
+    } catch (err) {
+      console.error('Error loading Embedded Messaging: ', err);
+    }
+  };
+</script>
+<script type='text/javascript' src='https://khalidcloudkaptan--tanima2.sandbox.my.site.com/ESWBorrowerPortal1786099274970/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
 </body>
 </html>
