@@ -23,7 +23,7 @@ const CONFIG = {
   appNoDigits: 8,
   // Files downloaded from the dashboard. Replace the PDFs in assets/documents/ with your own (keep the same names).
   documents: {
-    loanStatement: 'assets/documents/loan-statement.pdf',
+    loanStatement: '',  // empty = statement is generated from the loan in the KFL statement format
     loanOffer: 'assets/documents/loan-offer.pdf',
     loanAgreement: 'assets/documents/loan-agreement.pdf',
     hirePurchaseAgreement: 'assets/documents/hire-purchase-agreement.pdf',

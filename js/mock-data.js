@@ -22,19 +22,22 @@ const PAY = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Existing customer (logs in) — Joeli Ratu with two active loans      */
+/* Existing customer (logs in) — Joeli Ravula with two active loans    */
 /* ------------------------------------------------------------------ */
 const EXISTING_LOANS = [
-  { account: 'LAI-00045812', product: 'Unsecured Personal Loan', opened: '2025-03-14', original: 8000.00, rate: 29.00, arrearsRate: 34.00, freq: 'Fortnightly', days: 14, repayment: 186.40, missed: 0,
+  // Matches Joeli's real Kontiki statement (assets/documents/loan-statement.pdf). The balance is taken from the
+  // statement as-is rather than simulated, so the dashboard and the PDF show the same numbers.
+  { account: '103969192', product: 'Personal Loan', opened: '2025-11-28', original: 75000.00, rate: 20.00, arrearsRate: 20.00, freq: 'Weekly', days: 7, repayment: 382.57, missed: 0, term: 84, lpi: 0, comprehensive: 0,
+    fixed: { balance: 121417.87, arrears: 0 }, statementUrl: 'assets/documents/loan-statement.pdf',
     agreements: ['Loan Agreement', 'Disclosure Statement', 'Direct Debit Authority', 'Loan Protection Insurance Certificate'] },
-  { account: 'LAI-00039120', product: 'Personal Hire Purchase', opened: '2024-08-02', original: 15000.00, rate: 21.50, arrearsRate: 26.50, freq: 'Monthly', repayment: 568.75, missed: 1,
+  { account: 'LAI-00039120', product: 'Personal Hire Purchase', opened: '2024-08-02', original: 15000.00, rate: 21.50, arrearsRate: 26.50, freq: 'Monthly', repayment: 568.75, missed: 1, term: 36, lpi: 0, comprehensive: 1150.00,
     agreements: ['Hire Purchase Agreement', 'Disclosure Statement', 'Direct Debit Authority', 'Vehicle Insurance Certificate'] }
 ];
 
 // Demo accounts. Rachel's account is added when she sets her password at the end of her application.
 const ACCOUNTS = {
   joeli: {
-    name: 'Joeli Ratu', email: 'joeli.ratu@example.com', cc: '679', mobile: '7774567', password: 'Kontiki@2026',
-    address: 'Lot 4, Waimanu Road, Suva, Fiji', apps: [], loans: EXISTING_LOANS
+    name: 'Joeli Ravula', email: 'joeli.ravula@example.com', cc: '679', mobile: '7774567', password: 'Kontiki@2026',
+    address: '23 Rakua Street, Nailuva, Suva, Lomaiviti, Gau', apps: [], loans: EXISTING_LOANS
   }
 };

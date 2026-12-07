@@ -10,17 +10,18 @@ function simulateLoan(L) {
   const start = new Date(L.opened + 'T00:00:00'), tx = [];
   const due = i => L.days ? addDays(start, L.days * i) : addMonths(start, i);
   let bal = L.original, i = 1, last = start;
-  tx.push({ d: new Date(start), desc: 'Loan disbursement', debit: L.original, credit: 0, bal });
+  tx.push({ d: new Date(start), desc: 'Regular Disbursal', kind: 'disb', debit: L.original, credit: 0, bal });
   const dues = []; while (due(i) <= TODAY) dues.push(due(i++));
   let prev = start;
   dues.forEach((d, k) => {
-    const int = roundHalfEven(DayCount.interest(bal, L.rate, prev, d, L.days === 7 ? 'Weekly' : L.days === 14 ? 'Fortnightly' : 'Monthly')); prev = d; bal = Math.round((bal + int) * 100) / 100; tx.push({ d, desc: 'Interest charged', debit: int, credit: 0, bal });
-    if (k >= dues.length - L.missed) tx.push({ d, desc: 'Repayment due · not received', debit: 0, credit: 0, bal });
-    else { bal = Math.round((bal - L.repayment) * 100) / 100; tx.push({ d, desc: 'Repayment received · direct debit', debit: 0, credit: L.repayment, bal }); }
+    const int = roundHalfEven(DayCount.interest(bal, L.rate, prev, d, L.days === 7 ? 'Weekly' : L.days === 14 ? 'Fortnightly' : 'Monthly')); prev = d; bal = Math.round((bal + int) * 100) / 100; tx.push({ d, desc: 'Regular Interest Posting', kind: 'int', debit: int, credit: 0, bal });
+    if (k >= dues.length - L.missed) tx.push({ d, desc: 'Repayment missed', kind: 'missed', debit: 0, credit: 0, bal });
+    else { bal = Math.round((bal - L.repayment) * 100) / 100; tx.push({ d, desc: 'Direct Debit Payment', kind: 'pay', debit: 0, credit: L.repayment, bal }); }
     last = d;
   });
   const accrued = roundHalfEven(DayCount.interest(bal, L.rate, last, TODAY, 'Monthly'));
   Object.assign(L, { balance: bal, nextDue: due(i), payoff: Math.round((bal + accrued) * 100) / 100, arrears: Math.round(L.repayment * L.missed * 100) / 100, tx, statements: [], uploads: [] });
+  if (L.fixed) Object.assign(L, { balance: L.fixed.balance, payoff: L.fixed.payoff ?? L.fixed.balance, arrears: L.fixed.arrears ?? 0 }); // figures taken from a real statement
 }
 EXISTING_LOANS.forEach(simulateLoan);
 
@@ -140,7 +141,7 @@ const Dash = {
     const bad = !from || !to || from > to; $('#stErr').classList.toggle('hide', !bad); if (bad) return;
     const btn = $('#stBtn'); btn.disabled = true; btn.innerHTML = 'Creating…';
     setTimeout(() => {
-      const name = `Kontiki_Statement_${L.account}_${from}_to_${to}.pdf`, url = CONFIG.documents.loanStatement;
+      const name = `Kontiki_Statement_${L.account}_${from}_to_${to}.pdf`, url = L.statementUrl || CONFIG.documents.loanStatement;
       L.statements.unshift({ name, from, to, date: new Date(), url });
       if (url) { downloadFile(url, name); toast(`Statement for ${L.account} downloaded and saved to your documents.`); }
       else { LOAN = L; $('#stBody').innerHTML = this.buildStatement(from, to); $('#stModal').classList.remove('hide'); }
@@ -175,7 +176,7 @@ const Dash = {
     }
     const l = this.myLoans.find(x => 'loan:' + x.account === id);
     groups.push({ title: 'Signed agreements', files: l.agreements.map(n => rec(n, `${n.replace(/ /g, '_')}_${l.account}.pdf`, 'Signed', { date: l.opened, url: CONFIG.documents[DOC_KEY[n]] })) });
-    if (l.statements.length) groups.push({ title: 'Statements', files: l.statements.map(s => rec(`Statement ${fmtDate(s.from)} to ${fmtDate(s.to)}`, s.name, 'Generated', s)) });
+    if (l.statements.length) groups.push({ title: 'Statements', files: l.statements.map((s, k) => rec(`Statement ${fmtDate(s.from)} to ${fmtDate(s.to)}`, s.name, 'Generated', { ...s, stmt: s.url ? '' : `${l.account}|${k}` })) });
     if (l.uploads.length) groups.push({ title: 'Uploaded by you', files: l.uploads.map(u => rec(u.name, u.name, 'Under review', u)) });
     return { title: l.account, grp: 'Loans', groups, target: l };
   },
@@ -195,7 +196,7 @@ const Dash = {
       <tr><td><div class="namecell"><div class="ficon">PDF</div><div><b>${f.title}</b><small>${f.file}</small></div></div></td>
         <td>${f.date ? fmtDate(f.date) : '—'}</td>
         <td><span class="pill ${pill(f.status)}">${f.status}</span></td>
-        <td class="r">${f.sign ? `<button class="btn sm primary" onclick="Dash.sign(${f.idx})">Review and sign</button>` : `<button class="iconbtn" title="Download" onclick="downloadFile('${f.url || ''}','${f.file}')">${ICON('download')}</button>`}</td></tr>`).join('')).join('');
+        <td class="r">${f.sign ? `<button class="btn sm primary" onclick="Dash.sign(${f.idx})">Review and sign</button>` : (f.stmt ? `<button class="iconbtn" title="Open" onclick="Dash.reopenStatement('${f.stmt}')">${ICON('download')}</button>` : `<button class="iconbtn" title="Download" onclick="downloadFile('${f.url || ''}','${f.file}')">${ICON('download')}</button>`)}</td></tr>`).join('')).join('');
     $('#dashContent').innerHTML = `
       <div class="card">
         <div class="fv-head">
@@ -238,31 +239,58 @@ const Dash = {
     this.render();
   },
 
-  /* ---------- Built-in statement (only used when no statement PDF is configured) ---------- */
+  /* ---------- Loan statement in the KFL statement layout ---------- */
   buildStatement(from, to) {
-    const tx = LOAN.tx;
+    const L = LOAN, d2 = d => (typeof d === 'string' ? d : iso(d)).slice(0, 10).split('-').reverse().join('/');
     const f = new Date(from + 'T00:00:00'), e = new Date(to + 'T23:59:59');
-    const before = tx.filter(t => t.d < f), inRange = tx.filter(t => t.d >= f && t.d <= e);
-    const opening = before.length ? before[before.length - 1].bal : 0, closing = inRange.length ? inRange[inRange.length - 1].bal : opening;
-    const sumD = inRange.reduce((a, t) => a + t.debit, 0), sumC = inRange.reduce((a, t) => a + t.credit, 0);
+    const tx = L.tx.filter(t => t.kind !== 'missed');
+    const before = tx.filter(t => t.d < f), rows = tx.filter(t => t.d >= f && t.d <= e);
+    const opening = before.length ? before[before.length - 1].bal : 0;
+    const sumD = rows.reduce((a, t) => a + t.debit, 0), sumC = rows.reduce((a, t) => a + t.credit, 0);
+    const interest = rows.filter(t => t.kind === 'int').reduce((a, t) => a + t.debit, 0);
     const name = S.user?.name || 'Customer';
-    const addr = S.user?.address || '';
-    return `<div class="stmt">
-      <div class="sh"><div><h2>Loan Statement</h2><div style="color:var(--muted);margin-top:4px">${fmtDate(from)} to ${fmtDate(to)}</div></div>
-        <div class="co"><b style="color:var(--navy);font-size:15px">Kontiki Finance Limited</b><br>enquiries@kontikifinance.com<br>+679 330 3400</div></div>
-      <div class="meta">
-        <div><span>Customer</span><b>${name}</b></div><div><span>Account number</span><b>${LOAN.account}</b></div>
-        <div><span>Address</span><b>${addr || '—'}</b></div><div><span>Product</span><b>${LOAN.product}</b></div>
-        <div><span>Interest rate</span><b>${LOAN.rate.toFixed(2)}% p.a.</b></div><div><span>Repayment</span><b>${money(LOAN.repayment)} ${LOAN.freq.toLowerCase()}</b></div>
-        <div><span>Opening balance</span><b>${money(opening)}</b></div><div><span>Closing balance</span><b>${money(closing)}</b></div>
+    const addr = (S.user?.address || '').split(',').map(x => x.trim()).filter(Boolean);
+    const m2 = v => v ? money(v) : '$0.00';
+    const banks = [['ANZ - Suva', '12136154'], ['BOB - Suva', '10200000860'], ['BRED - Suva', '134034019'], ['BSP - Damodar City', '10502792'], ['HFC - Suva', '100018067'], ['WESTPAC - Suva', '9805376846']];
+    return `<div class="kst">
+      <div class="kst-top">
+        <div>
+          <div class="kst-logo"><img src="https://www.kontikifinance.com/wp-content/uploads/2023/08/Color-1.jpg" alt="Kontiki Finance" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'KONTIKI FINANCE'}))"></div>
+          <p class="kst-addr">${d2(TODAY)}<br><br>${name}<br>${(addr.length > 2 ? [addr.slice(0, -2).join(', '), ...addr.slice(-2)] : addr).map(a => a.toUpperCase()).join('<br>')}</p>
+        </div>
+        <div class="kst-contact"><b>CONTACT US</b><br><b>Head Office:</b> L5, Tappoo City, Thomson St, Suva<br><b>Phone :</b> 330 3400 or 830 3400<br><b>Toll-free:</b> 0800 330 3402<br><b>Email:</b> <u>enquiries@kontikifinance.com</u></div>
       </div>
-      <table class="t"><thead><tr><th>Date</th><th style="text-align:left">Description</th><th>Debit</th><th>Credit</th><th>Balance</th></tr></thead><tbody>
-        <tr><td>${fmtDate(from)}</td><td style="text-align:left">Opening balance</td><td></td><td></td><td>${money(opening)}</td></tr>
-        ${inRange.map(t => `<tr><td>${fmtDate(t.d)}</td><td style="text-align:left">${t.desc}</td><td>${t.debit ? money(t.debit) : ''}</td><td>${t.credit ? money(t.credit) : ''}</td><td>${money(t.bal)}</td></tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--soft)">No transactions in this period</td></tr>'}
+      <table class="kst-info"><tbody>
+        <tr><th>Statement Period:</th><td colspan="3">${d2(from)} - ${d2(to)}</td></tr>
+        <tr><th>Loan Start Date:</th><td>${d2(L.opened)}</td><th>Loan Term:</th><td>${L.term} Months</td></tr>
+        <tr><th>Account Number:</th><td>${L.account}</td><th>Repayments:</th><td>${money(L.repayment)} ${L.freq}</td></tr>
+        <tr><th>Interest Rate:</th><td>${L.rate.toFixed(2)}%</td><th>Loan Arrears Interest Rate:</th><td>${L.arrearsRate.toFixed(2)}%</td></tr>
+        <tr><th>LPI Insurance Premium:</th><td>${m2(L.lpi)}</td><th>Comprehensive Insurance Premium:</th><td>${m2(L.comprehensive)}</td></tr>
+        <tr><th>Current Loan Balance</th><td>${money(L.balance)}</td><th>Current Arrears</th><td>${L.arrears ? money(L.arrears) : '-'}</td></tr>
       </tbody></table>
-      <div class="tot"><span>Total debits <b>${money(sumD)}</b></span><span>Total credits <b>${money(sumC)}</b></span><span>Closing balance <b>${money(closing)}</b></span></div>
-      <p class="note">Generated on ${fmtDate(TODAY)} from your Kontiki loan account. If you notice anything that doesn't look right, please contact us within 30 days.</p>
+      <h3 class="kst-h">TRANSACTION DETAILS</h3>
+      <table class="kst-tx">
+        <thead><tr><th>Date</th><th>Transaction Description</th><th>Transaction Amount $ Debit</th><th>Transaction Amount $ Credit</th><th>Balance $</th></tr></thead>
+        <tbody>
+          <tr><td>${d2(from)}</td><td>Opening Balance</td><td></td><td></td><td>${money(opening)}</td></tr>
+          ${rows.map(t => `<tr><td>${d2(t.d)}</td><td>${t.desc}</td><td>${t.debit ? money(t.debit) : ''}</td><td>${t.credit ? money(t.credit) : ''}</td><td>${t.bal < 0 ? '(' + money(-t.bal) + ')' : money(t.bal)}</td></tr>`).join('') || '<tr><td></td><td>No transactions in this period</td><td></td><td></td><td></td></tr>'}
+        </tbody>
+        <tfoot><tr><td></td><td>Total:</td><td>${money(sumD)}</td><td>${money(sumC)}</td><td></td></tr></tfoot>
+      </table>
+      <h3 class="kst-h2">Summary of charges in this statement period</h3>
+      <p class="kst-sum">Interest charged this period: ${money(interest)}<br>Fees charged this period: $0.00<br>Loan Arrears interest charged this period: $0.00</p>
+      <table class="kst-bank"><thead><tr><th colspan="3">KONTIKI FINANCE BANK ACCOUNT DETAILS</th></tr></thead><tbody>
+        <tr>${banks.slice(0, 3).map(b => `<td><b>${b[0]} ${b[1]}</b></td>`).join('')}</tr>
+        <tr>${banks.slice(3).map(b => `<td><b>${b[0]} ${b[1]}</b></td>`).join('')}</tr>
+      </tbody></table>
+      <div class="kst-foot"><span>This is not a settlement statement.<br>For settlement quotes please contact us.</span><span><b>Account Number:</b> ${L.account}</span><span><b>Issued by:</b> Kontiki Finance Limited</span></div>
     </div>`;
+  },
+  // A generated statement saved in Documents opens again in the statement viewer.
+  reopenStatement(ref) {
+    const [acc, k] = ref.split('|'), L = this.myLoans.find(x => x.account === acc), st = L?.statements[+k];
+    if (!st) return;
+    LOAN = L; $('#stBody').innerHTML = this.buildStatement(st.from, st.to); $('#stModal').classList.remove('hide');
   },
   print() { window.print(); }
 };

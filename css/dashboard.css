@@ -113,17 +113,44 @@ table.lv td small { display: block; color: var(--muted); font-size: 12px; }
 .stmt table.t th { background: var(--navy); color: #fff; }
 .stmt .tot { display: flex; justify-content: flex-end; gap: 30px; margin-top: 14px; font-size: 14px; }
 .stmt .note { font-size: 11.5px; color: var(--soft); margin-top: 18px; line-height: 1.5; }
-@media print {
-  body * { visibility: hidden; }
-  #stBody, #stBody * { visibility: visible; }
-  #stBody { position: absolute; left: 0; top: 0; width: 100%; padding: 0; }
-}@media print {
-  body * { visibility: hidden; }
-  #stBody, #stBody * { visibility: visible; }
-  #stBody { position: absolute; left: 0; top: 0; width: 100%; padding: 0; }
-}
+
 
 @media (max-width: 900px) {
   .tiles, .facts, .loan-cards, .ftiles, .stmt-row { grid-template-columns: 1fr 1fr; }
   .dtabs { overflow-x: auto; }
+}
+
+/* Loan statement in the KFL statement layout */
+.kst { font-family: "Times New Roman", Times, serif; color: #111; font-size: 13px; background: #fff; max-width: 800px; margin: 0 auto; }
+.kst-top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; margin-bottom: 26px; }
+.kst-logo img { height: 46px; display: block; margin-bottom: 18px; }
+.kst-logo b { display: block; font-family: Inter, Arial, sans-serif; color: var(--navy); font-size: 20px; letter-spacing: .06em; margin-bottom: 18px; }
+.kst-addr { margin: 0; font-size: 14px; line-height: 1.6; }
+.kst-contact { border: 1px solid #555; padding: 12px 14px; font-size: 11.5px; line-height: 1.9; min-width: 270px; margin-top: 50px; }
+.kst-contact u { color: #1a4fd6; }
+.kst table { width: 100%; border-collapse: collapse; }
+.kst-info th, .kst-info td { border: 1px solid #333; padding: 5px 7px; text-align: left; font-size: 12.5px; }
+.kst-info th { font-weight: 700; white-space: nowrap; }
+.kst-h { text-align: center; font-size: 15px; margin: 28px 0 12px; }
+.kst-tx thead th { border: 1px solid #333; padding: 5px 6px; font-size: 12.5px; text-align: center; }
+.kst-tx td { padding: 4px 6px; font-size: 12.5px; }
+.kst-tx td:nth-child(3), .kst-tx td:nth-child(4), .kst-tx td:nth-child(5) { text-align: right; white-space: nowrap; }
+.kst-tx tbody tr:first-child td { padding-top: 10px; padding-bottom: 8px; }
+.kst-tx tfoot td { border-top: 1px solid #333; border-bottom: 1px solid #333; font-weight: 700; padding: 6px; }
+.kst-h2 { font-size: 15px; margin: 26px 0 8px; }
+.kst-sum { margin: 0 0 22px; line-height: 1.9; font-size: 12.5px; }
+.kst-bank th { background: #000; color: #fff; font-size: 11px; padding: 6px; letter-spacing: .02em; }
+.kst-bank td { background: #d9d9d9; border: 2px solid #fff; padding: 6px 8px; font-size: 11px; }
+.kst-foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-top: 22px; font-size: 12px; line-height: 1.5; }
+@media print { .kst { max-width: none; } .kst-tx tr { break-inside: avoid; } }
+
+/* Printing the statement: only the statement, flowing across pages */
+@page { size: A4; margin: 12mm; }
+@media print {
+  body > *:not(#stModal) { display: none !important; }
+  body { background: #fff; }
+  #stModal { position: static; display: block; background: none; padding: 0; }
+  #stModal .modal-box { width: auto; max-height: none; height: auto; overflow: visible; box-shadow: none; border-radius: 0; display: block; }
+  #stModal .modal-h { display: none; }
+  #stModal .modal-b { overflow: visible; padding: 0; }
 }
