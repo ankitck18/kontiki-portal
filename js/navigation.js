@@ -33,7 +33,12 @@ const App = {
     if (s === 'otp') setTimeout(() => $('#otp input').focus(), 50);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   },
-  stepper(cur) { $('#stepper').innerHTML = PHASES.map((p, i) => `<div class="st ${i < cur ? 'done' : i === cur ? 'cur' : ''}"><span class="dot">${i < cur ? '✓' : i + 1}</span><span>${p}</span></div>`).join(''); },
+  // Progress bar: steps before the current one get a green tick; going back clears them again.
+  stepper(cur) {
+    const last = PHASES.length - 1, pct = Math.min(cur, last) / last * 100;
+    $('#stepper').innerHTML = `<div class="pb-track"><div class="pb-fill" style="width:${pct}%"></div></div>` +
+      PHASES.map((p, i) => `<div class="st ${i < cur ? 'done' : i === cur ? 'cur' : ''}"><span class="dot">${i < cur ? '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : i + 1}</span><span class="lb">${p}</span></div>`).join('');
+  },
   syncWhen() {
     const map = { 'ai-id': S.ai.id, 'manual-id': !S.ai.id, 'ai-addr': S.ai.addr, 'manual-addr': !S.ai.addr, 'ai-pay': S.ai.pay, 'manual-pay': !S.ai.pay };
     $$('[data-when]').forEach(el => el.classList.toggle('hide', !map[el.dataset.when]));

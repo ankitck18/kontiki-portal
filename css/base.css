@@ -76,14 +76,17 @@ h1 { font-size: 28px; line-height: 1.2; margin: 0; letter-spacing: -.3px; }
 .narrow { max-width: 620px; margin: 0 auto; }
 
 /* ---------- Stepper ---------- */
-.stepper { display: flex; gap: 6px; margin-bottom: 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); }
-.stepper .st { flex: 1; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; color: var(--soft); font-weight: 500; min-width: 0; }
-.stepper .st .dot { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 1.5px solid var(--line-2); display: grid; place-items: center; font-size: 12px; font-weight: 600; background: #fff; }
-.stepper .st span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stepper { position: relative; display: flex; justify-content: space-between; margin-bottom: 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 28px 14px; box-shadow: var(--shadow); --pb-pad: calc(28px + (100% - 56px) / 12); }
+.stepper .pb-track { position: absolute; top: 32px; left: var(--pb-pad); right: var(--pb-pad); height: 4px; border-radius: 99px; background: var(--line); }
+.stepper .pb-fill { height: 100%; border-radius: 99px; background: var(--green); transition: width .45s ease; }
+.stepper .st { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: var(--soft); font-weight: 500; min-width: 0; text-align: center; }
+.stepper .st .dot { width: 30px; height: 30px; flex: none; border-radius: 50%; border: 2px solid var(--line-2); display: grid; place-items: center; font-size: 12.5px; font-weight: 600; background: #fff; transition: .3s; }
+.stepper .st .dot svg { width: 15px; height: 15px; }
+.stepper .st .lb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .stepper .st.done { color: var(--green); }
 .stepper .st.done .dot { background: var(--green); border-color: var(--green); color: #fff; }
-.stepper .st.cur { background: var(--primary-50); color: var(--navy); font-weight: 600; }
-.stepper .st.cur .dot { background: var(--primary); border-color: var(--primary); color: #fff; }
+.stepper .st.cur { color: var(--navy); font-weight: 600; }
+.stepper .st.cur .dot { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 0 0 5px var(--primary-50); }
 
 /* ---------- Forms ---------- */
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
@@ -210,6 +213,8 @@ h1 { font-size: 28px; line-height: 1.2; margin: 0; letter-spacing: -.3px; }
 
 @media (max-width: 900px) {
   .grid { grid-template-columns: 1fr; }
-  .stepper .st span:last-child { display: none; }
+  .stepper .st .lb { display: none; }
+  .stepper { padding: 14px 12px; --pb-pad: calc(12px + (100% - 24px) / 12); }
+  .stepper .pb-track { top: 27px; }
   .nav, .secure { display: none; }
 }

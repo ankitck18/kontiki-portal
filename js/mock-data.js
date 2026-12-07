@@ -1,7 +1,7 @@
 /* Kontiki Borrower Portal · Mock Document AI results (Rachel Davis demo documents) */
 'use strict';
 
-const ADDRESS = { street: '23 Rakua Street, Nailuva', city: 'Suva', district: 'Suva', country: 'Fiji' };
+const ADDRESS = { street: '23 Rakua Street, Nailuva', city: 'Suva', province: 'REWA', district: 'Suva', country: 'Fiji' };
 const DOCS = {
   id: {
     tin:      { label: 'TIN card', idType: 'TIN Card', name: 'RACHEL DAVIS', idNumber: '04-09666-0-5', idIssue: '', idExpiry: '2030-09-28', idAuthority: 'Fiji Revenue and Customs Service' },
