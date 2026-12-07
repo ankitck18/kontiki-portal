@@ -25,8 +25,8 @@ const Docs = {
   },
   card(s) {
     const files = S.docs[s.k], locked = files && this.usedByAi(s.k);
-    const list = files ? files.map((f, i) => `<div class="filechip pv" style="max-width:none" title="Preview ${f.name}" onclick="Docs.preview('${s.k}', ${i})"><div class="fi">${(f.name.split('.').pop() || '').toUpperCase().slice(0, 4)}</div><div class="fn"><b>${f.name}</b><span>${locked ? 'Read by Agentforce Document AI' : 'Attached'}</span></div>${locked ? '<span class="pill aip"><svg class="sparkle" style="width:12px;height:12px"><use href="#i-spark-w"/></svg></span>' : ''}<span class="pv-btn">Preview</span></div>`).join('') : '';
-    const pill = files ? '<span class="pill green">✓ Uploaded</span>' : `<span class="pill ${s.req ? 'amber' : 'grey'}">${s.req ? 'Required' : 'Optional'}</span>`;
+    const list = files ? files.map((f, i) => `<div class="filechip pv" style="max-width:none" title="Preview ${f.name}" onclick="Docs.preview('${s.k}', ${i})"><div class="fi">${(f.name.split('.').pop() || '').toUpperCase().slice(0, 4)}</div><div class="fn"><b>${f.name}</b></div>${locked ? '<span class="pill aip"><svg class="sparkle" style="width:12px;height:12px"><use href="#i-spark-w"/></svg></span>' : ''}<span class="pv-btn">Preview</span></div>`).join('') : '';
+    const pill = files ? '<span class="pill green">✓ Uploaded</span>' : (s.req ? '<span class="pill amber">Required</span>' : '');
     let body;
     if (locked) body = `${list}<div class="lockline"><svg><use href="#i-lock"/></svg><span>Used to fill in ${s.used}. To replace it, go back to <button class="linkbtn" style="font-size:12.5px" onclick="App.replace('${s.step}')">${s.stepName}</button>.</span></div>`;
     else if (files) body = `${list}<button class="linkbtn" style="font-size:13px;margin-top:6px" onclick="Docs.remove('${s.k}')">Remove</button>`;
