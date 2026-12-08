@@ -30,7 +30,7 @@ const EXISTING_LOANS = [
   { account: '103969192', product: 'Personal Loan', opened: '2025-11-28', original: 75000.00, rate: 20.00, arrearsRate: 20.00, freq: 'Weekly', days: 7, repayment: 382.57, missed: 0, term: 84, lpi: 0, comprehensive: 0,
     fixed: { balance: 121417.87, arrears: 0 }, statementUrl: 'assets/documents/loan-statement.pdf',
     agreements: ['Loan Agreement', 'Disclosure Statement', 'Direct Debit Authority', 'Loan Protection Insurance Certificate'] },
-  { account: 'LAI-00039120', product: 'Personal Hire Purchase', opened: '2024-08-02', original: 15000.00, rate: 21.50, arrearsRate: 26.50, freq: 'Monthly', repayment: 568.75, missed: 1, term: 36, lpi: 0, comprehensive: 1150.00,
+  { account: '103969193', product: 'Personal Hire Purchase', opened: '2024-08-02', original: 15000.00, rate: 21.50, arrearsRate: 26.50, freq: 'Monthly', repayment: 568.75, missed: 1, term: 36, lpi: 0, comprehensive: 1150.00,
     agreements: ['Hire Purchase Agreement', 'Disclosure Statement', 'Direct Debit Authority', 'Vehicle Insurance Certificate'] }
 ];
 
